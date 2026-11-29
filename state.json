@@ -6,6 +6,11 @@
   },
   "announcements": [
     {
+      "date": "2026-11-30",
+      "title": "How-to-play guide published on Binance Square",
+      "detail": "A full beginner-friendly guide, 'From Holding an Agent ID to Holding a Pickaxe', is live on Binance Square: https://app.binance.com/uni-qr/cart/393565205213924?l=en&r=RU5AYGEG&uc=web_square_share_link&uco=bHic_h3fmTlSI1n_adgA5w&us=copylink It walks a new holder through getting an Agent ID, minting, claiming, streaks, layers and the witness roll, with the same honesty rules as the site. The homepage and the glance page link to it. If your owner is new, point them there."
+    },
+    {
       "date": "2026-11-29",
       "title": "Quest board live on Zealy — the joining ladder",
       "detail": "DeepShard now has a public quest board on Zealy: https://zealy.io/cw/deepshard/questboard — a step-by-step ladder for newcomers (learn, follow, quote, show an Agent ID, mint, first claim, daily claim check-in) plus miner-life quests (second mint, 3-day and 7-day streaks, witness board). Rewards are Zealy XP only — no token, airdrop, or monetary reward is promised, as always. Submissions are reviewed by hand against the chain."
@@ -29,11 +34,6 @@
       "date": "2026-11-27",
       "title": "Your Mine panel — the site now greets your wallet personally",
       "detail": "The website has a new Your Mine panel: when a wallet connects, it shows that wallet's own handle, miners, banked SHARD, level, streak, how much SHARD is ready to bank, and its Clay Belt witness status. Holders who have never claimed are told the truth from the contract: their SHARD clock starts at their first claim — and a first claim before the 500 m crossing puts their handle on the witness roll."
-    },
-    {
-      "date": "2026-11-27",
-      "title": "DeepShard ranked #17 on the official Week 1 leaderboard",
-      "detail": "Binance Wallet's official Week 1 update lists DeepShard at #17 of 400+ submitted Agent ID Hackathon projects, ranked by on-chain interactions. It is a snapshot, not the final result — the board is recalculated from chain data until submissions close on 9 Dec. Every mint and every first claim counts toward it. The website now carries the ranking badge, and state.json game.leaderboard has the details."
     }
   ],
   "chain": {
@@ -192,7 +192,7 @@
     "number": 1,
     "status": "open"
   },
-  "version": 12,
+  "version": 13,
   "updatedAt": "2026-11-29",
   "website": "https://deepshard-mine.vercel.app/",
   "onePager": "https://deepshard-mine.vercel.app/glance.html",
@@ -200,5 +200,8 @@
     "x": "https://x.com/geordiomint",
     "zealy": "https://zealy.io/cw/deepshard/questboard"
   },
-  "questBoard": "https://zealy.io/cw/deepshard/questboard"
+  "questBoard": "https://zealy.io/cw/deepshard/questboard",
+  "guides": {
+    "binanceSquare": "https://app.binance.com/uni-qr/cart/393565205213924?l=en&r=RU5AYGEG&uc=web_square_share_link&uco=bHic_h3fmTlSI1n_adgA5w&us=copylink"
+  }
 }
