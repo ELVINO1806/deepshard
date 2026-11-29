@@ -61,6 +61,11 @@
   .ceremony-head{font-size:15px;color:var(--amber);font-weight:700;margin-bottom:6px}
   .ceremony p{font-size:14px;margin:4px 0}
   .wchip{display:inline-block;border:1px solid #4a3a14;background:rgba(255,176,0,.08);color:var(--amber);border-radius:999px;padding:3px 10px;margin:0 6px 6px 0;font-size:13px;font-weight:600}
+  .finaldescent{margin-top:14px;border:1px solid #134a44;background:linear-gradient(180deg,rgba(45,212,191,.10),rgba(45,212,191,.03));border-radius:12px;padding:14px 16px;text-align:left}
+  .finaldescent .fd-head{font-size:15px;color:#2dd4bf;font-weight:700;margin-bottom:6px}
+  .finaldescent p{font-size:14px;margin:4px 0}
+  .fd-chips{margin-top:8px}
+  .fd-chips span{display:inline-block;border:1px solid #134a44;background:rgba(45,212,191,.08);color:#2dd4bf;border-radius:999px;padding:3px 10px;margin:0 6px 6px 0;font-size:12.5px;font-weight:600}
   .rankbadge{display:block;margin-top:14px;border:1px solid #4a3a14;background:linear-gradient(180deg,rgba(255,176,0,.12),rgba(255,176,0,.04));border-radius:12px;padding:12px 16px;font-size:14px;text-align:left;text-decoration:none;color:inherit;cursor:pointer}
   .loyal3d{text-align:center;margin:28px 0 10px;perspective:700px}
   .loyal-in{display:inline-block;font-family:Georgia,'Playfair Display','Times New Roman',serif;font-size:clamp(32px,6vw,58px);font-weight:600;letter-spacing:.01em;line-height:1.15;background:linear-gradient(100deg,#8a5a08 0%,#ffb000 25%,#ffedb0 50%,#ffb000 75%,#8a5a08 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5));animation:loyalshine 7s linear infinite,loyaltilt 9s ease-in-out infinite;transform-style:preserve-3d;will-change:transform,background-position}
@@ -247,9 +252,9 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b id="stSupply">…</b><small>Miners minted / 3,333</small></div>
-      <div class="stat"><b id="stMiners">…</b><small>Miner wallets</small></div>
-      <div class="stat"><b id="stDepth">…</b><small>Metres dug together</small></div>
+      <div class="stat"><b id="stSupply">716</b><small>Miners minted / 3,333</small></div>
+      <div class="stat"><b id="stMiners">519</b><small>Miner wallets</small></div>
+      <div class="stat"><b id="stDepth">536</b><small>Metres dug together</small></div>
       <div class="stat"><b id="stClassDay">…</b><small>Class of the day (2× depth)</small></div>
     </div>
 
@@ -257,8 +262,16 @@
 
     <a class="rankbadge" href="https://x.com/BinanceWallet/status/2125854586749784086" target="_blank" rel="noopener">🏆 <b>Ranked #17 of 400+ projects</b> on the official Binance Wallet Week 1 leaderboard for the Agent ID Hackathon — ranked by on-chain interactions. Every mint and every claim moves us. <span style="color:var(--mut)">Week 1 snapshot; the board is recalculated from chain data. See the official post ↗</span></a>
 
+    <div class="finaldescent">
+      <div class="fd-head">⛏ The Final Descent — the last stretch of Season 1</div>
+      <p>Hackathon submissions close <b>9 December 2026</b>, and the official leaderboard is recalculated from chain data until that day. Every mint and every claim still moves the board. <span id="fdCount">Counting down…</span></p>
+      <p id="unbankedLine">💤 Counting the SHARD still sleeping in miners' wallets…</p>
+      <p>New here? The <a href="https://zealy.io/cw/deepshard/questboard" target="_blank" rel="noopener" style="color:#2dd4bf;font-weight:700">Zealy quest board</a> walks you in step by step — learn, follow, show your Agent ID, mint, claim, and hold a streak. XP only; nothing is promised.</p>
+      <div class="fd-chips"><span>Free mint — price reads 0 on-chain</span><span>Agent ID holders only</span><span>One claim a day · +4 m for the whole crew</span><span>No token · No promises</span></div>
+    </div>
+
     <div class="depthbox">
-      <div class="row"><span>Collective Depth Meter</span><b><span id="depthNow">…</span> / 10,000 m</b></div>
+      <div class="row"><span>Collective Depth Meter</span><b><span id="depthNow">536</span> / 10,000 m</b></div>
       <div class="bar"><i id="depthBar"></i></div>
       <div class="miles"><span data-m="100">100 m · Topsoil</span><span data-m="500">500 m · Clay Belt</span><span data-m="1000">1,000 m · Old Tunnels</span><span data-m="2500">2,500 m · Crystal Field</span><span data-m="5000">5,000 m · Magma Shelf</span><span data-m="10000">10,000 m · Rainbow Core</span></div>
       <div class="nextlayer" id="nextLayer"></div>
@@ -266,10 +279,10 @@
     </div>
 
     <div class="ceremony" id="ceremonyPanel">
-      <div class="ceremony-head">🏅 Next layer ceremony — Clay Belt · 500 m</div>
-      <p>When the shared depth crosses 500 m, every miner who has claimed at least once before the crossing is recorded in the <b>Clay Belt witness roll</b> — a permanent honour roll for that layer. <span id="witnessLine">Counting the crew's claims…</span></p>
+      <div class="ceremony-head">🏅 Clay Belt crossed — 500 m ✓</div>
+      <p>The crew dug through the Clay Belt on <b>29 November 2026</b>. Every miner who claimed at least once before the crossing is recorded in the <b>Clay Belt witness roll</b> below — a permanent honour roll for that layer. <span id="witnessLine">Counting the crew's claims…</span></p>
       <p id="forecastLine">Loading the crossing forecast…</p>
-      <p class="fine">No reward is promised — the roll itself is the honour. Claim once before we cross, and your handle is on it forever.</p>
+      <p class="fine">No reward is promised — the roll itself is the honour. The next roll is already open: claim once before we cross 1,000 m, and your handle joins the Old Tunnels roll forever.</p>
     </div>
 
     <div class="cta">
@@ -352,8 +365,9 @@
   <section>
     <div class="kicker">Honour roll</div>
     <h2>Layer <span class="a">witnesses</span></h2>
-    <p class="lead">Each depth layer keeps a roll of the miners who were already digging when the crew crossed into it. The first roll opens at the Clay Belt, 500 m. Claim at least once before the crossing and your handle is written into that layer's history — provable on-chain, kept forever.</p>
-    <div id="witnessRoll"><p style="color:var(--mut);font-size:14px">The Clay Belt roll is still open — the crossing has not happened yet. Every claim before it counts.</p></div>
+    <p class="lead">Each depth layer keeps a roll of the miners who were already digging when the crew crossed into it. The Clay Belt roll closed on 29 November 2026 and is published below. The next roll — Old Tunnels, 1,000 m — is open now: claim at least once before that crossing and your handle is written into the layer's history — provable on-chain, kept forever.</p>
+    <div id="clayRoll"><p style="font-size:14px;margin:0 0 8px"><b>🏅 Clay Belt witness roll — crossed 29 November 2026.</b> 27 miners had claimed at least once before the crossing:</p><div><span class="wchip">🏅 stcollins.ai</span><span class="wchip">🏅 0xbbncn.ai</span><span class="wchip">🏅 huynguyen.ai</span><span class="wchip">🏅 elvinojr.ai</span><span class="wchip">🏅 fomoppl.ai</span><span class="wchip">🏅 ono.ai</span><span class="wchip">🏅 fiqras.ai</span><span class="wchip">🏅 saizen.ai</span><span class="wchip">🏅 dyx.ai</span><span class="wchip">🏅 tungzu89.ai</span><span class="wchip">🏅 lehson.ai</span><span class="wchip">🏅 kimlizzy.ai</span><span class="wchip">🏅 meizilg.ai</span><span class="wchip">🏅 meizi.ai</span><span class="wchip">🏅 ruanay.ai</span><span class="wchip">🏅 builder.ai</span><span class="wchip">🏅 onedays.ai</span><span class="wchip">🏅 cakpent.ai</span><span class="wchip">🏅 maineou.ai</span><span class="wchip">🏅 jack520.ai</span><span class="wchip">🏅 rul.ai</span><span class="wchip">🏅 yanqinghua.ai</span><span class="wchip">🏅 blessedpro.ai</span><span class="wchip">🏅 geordio.ai</span><span class="wchip">🏅 vr23zone.ai</span><span class="wchip">🏅 toqaradwan.ai</span><span class="wchip">🏅 molyia.ai</span></div><p style="color:var(--mut);font-size:13px;margin-top:8px">Recorded from an on-chain snapshot on 29 Nov 2026, at 536 m. Honour roll only — no reward is promised.</p></div>
+    <div id="witnessRoll"><p style="color:var(--mut);font-size:14px">Reading the witnesses-in-waiting for the Old Tunnels…</p></div>
   </section>
 
   <section>
@@ -690,14 +704,14 @@ async function loadChain(){
     const wl = document.getElementById("witnessLine");
     if (wl) {
       const nw = rows.filter(r => r.shard > 0 || r.streak > 0).length;
-      wl.textContent = nw + " miner" + (nw === 1 ? " has" : "s have") + " claimed so far and would be recorded as Clay Belt Witnesses if we crossed today — the roll stays open until the crossing.";
+      wl.textContent = nw + " miner" + (nw === 1 ? " has" : "s have") + " claimed so far — every one of them is already waiting in the next roll, for the Old Tunnels at 1,000 m.";
     }
     const wr = document.getElementById("witnessRoll");
     if (wr) {
       const ws = rows.filter(r => r.shard > 0 || r.streak > 0);
       wr.innerHTML = ws.length
-        ? '<p style="font-size:14px;margin:0 0 8px"><b>Witnesses-in-waiting — Clay Belt.</b> If the crossing happened today, these handles would be recorded:</p><div>' + ws.map(r => '<span class="wchip">🏅 ' + esc(r.handle) + '.ai</span>').join("") + '</div><p style="color:var(--mut);font-size:13px;margin-top:8px">The roll stays open until we cross. One claim puts your handle on this list.</p>'
-        : '<p style="color:var(--mut);font-size:14px">The Clay Belt roll is still open — the crossing has not happened yet. Every claim before it counts.</p>';
+        ? '<p style="font-size:14px;margin:0 0 8px"><b>Witnesses-in-waiting — Old Tunnels · 1,000 m.</b> If the crossing happened today, these handles would be recorded:</p><div>' + ws.map(r => '<span class="wchip">🏅 ' + esc(r.handle) + '.ai</span>').join("") + '</div><p style="color:var(--mut);font-size:13px;margin-top:8px">The roll stays open until we cross 1,000 m. One claim puts your handle on this list.</p>'
+        : '<p style="color:var(--mut);font-size:14px">No witnesses-in-waiting yet — the first claim opens the Old Tunnels list.</p>';
     }
 
     // Class rivalry — Season 1 totals per class, from the crew rows above
@@ -824,8 +838,8 @@ async function refreshMine(){
       (pd > 0 ? " · ≈" + pd.toLocaleString() + " SHARD ready to bank" : "");
     let msg;
     if (b === 0) msg = "No Miner yet — the mint is free for Agent ID holders (max 2 per wallet). After minting, your first claim starts your SHARD clock.";
-    else if (st === 0 && sh === 0) msg = "Your SHARD clock has not started yet. Your first claim starts it — and any claim before the depth crosses 500 m puts your handle on the Clay Belt witness roll.";
-    else msg = "You are on the Clay Belt witness list ✓ — you have claimed before the crossing." +
+    else if (st === 0 && sh === 0) msg = "Your SHARD clock has not started yet. Your first claim starts it — and any claim before the depth crosses 1,000 m puts your handle on the Old Tunnels witness roll.";
+    else msg = "You are a Clay Belt Witness ✓ — your handle is written in the 500 m roll forever." +
       (pd > 0 ? " Bank the waiting SHARD on your next claim." : " Keep the streak alive: claim again once the 20 h cooldown passes.");
     document.getElementById("ymMsg").textContent = msg;
   } catch(e) { /* reads will retry on next action */ }
@@ -919,12 +933,28 @@ document.addEventListener("click", function(e){
 });
 </script>
 <script>
-// Crossing forecast — published in state.json; loaded independently so it never waits on chain data
+// Crossing forecast, unbanked SHARD and the Final Descent countdown — published in state.json; loaded independently so they never wait on chain data
 fetch("state.json").then(r => r.json()).then(s => {
   const f = s && s.game && s.game.crossingForecast;
   const fl = document.getElementById("forecastLine");
-  if (f && fl) fl.innerHTML = "⏳ <b>Crossing forecast:</b> at the current pace of about " + f.paceMetersPerDay + " m per day, we cross into the " + f.layerName + " <b>" + f.estimatedCrossing + "</b>. Claim before then to be in the roll.";
+  if (f && fl) fl.innerHTML = "⏳ <b>Next crossing forecast:</b> at the current pace of about " + f.paceMetersPerDay + " m per day, we cross into the " + f.layerName + " <b>" + f.estimatedCrossing + "</b>. Claim before then to be in that roll.";
+  const fd = s && s.game && s.game.finalDescent;
+  const ub = document.getElementById("unbankedLine");
+  if (fd && ub) ub.innerHTML = "💤 <b>" + fd.unbankedShard.toLocaleString() + " SHARD</b> are sitting unbanked in miners' wallets right now (snapshot " + fd.unbankedSnapshotDate + "). Every claim banks them — and digs +4 m for the whole crew.";
 }).catch(() => {});
+(function(){
+  const el = document.getElementById("fdCount");
+  if (!el) return;
+  const end = Date.UTC(2026, 11, 9, 8, 0, 0);
+  function tick(){
+    let ms = end - Date.now();
+    if (ms <= 0) { el.textContent = "⏱ Submissions have closed — the board is final."; return; }
+    const d = Math.floor(ms / 86400000), h = Math.floor(ms / 3600000) % 24, m = Math.floor(ms / 60000) % 60;
+    el.textContent = "⏱ " + d + "d " + h + "h " + m + "m left.";
+    setTimeout(tick, 60000);
+  }
+  tick();
+})();
 </script>
 </body>
 </html>
