@@ -286,6 +286,11 @@
       <p class="fine">No reward is promised — the roll itself is the honour. The next roll is already open: claim once before we cross <span id="cerNextMeters">1,000</span> m, and your handle joins the <span id="cerNextName">Old Tunnels</span> roll forever.</p>
     </div>
 
+    <figure style="margin:18px 0 6px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)">
+      <img src="img/oldtunnels-gate.webp" alt="The crew standing before the ancient gate of the Old Tunnels, lanterns lit" style="display:block;width:100%;height:auto" loading="lazy">
+      <figcaption style="padding:10px 14px;font-size:13.5px;color:var(--mut)">The gate of the Old Tunnels — the next layer down. Every crossing writes a new witness roll, and the lanterns are already lit.</figcaption>
+    </figure>
+
     <div class="cta">
       <button class="btn-wallet" id="btnConnect">Connect wallet</button>
       <button class="btn-mint" id="btnMint" disabled>Mint my miner — free</button>
@@ -546,6 +551,7 @@ document.getElementById("classGrid").innerHTML = CLASSES.map((c,i) =>
 
 // Hero slideshow (crossfade; pauses on hover; static under reduced motion)
 const SLIDES = [
+  {src:"img/hero-descent.webp", cap:"<b>The First Descent</b> — one mine, dug together, all the way down"},
   {src:"img/hero.webp", cap:"<b>The crew descends</b> — five classes, one shared mine"},
   {src:"img/class-driller.webp", cap:"<b>Driller</b> — breaks the front line"},
   {src:"img/class-blaster.webp", cap:"<b>Blaster</b> — clears the hard rock"},
