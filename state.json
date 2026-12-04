@@ -7,6 +7,11 @@
  "announcements": [
   {
    "date": "2026-12-04",
+   "title": "Old Tunnels crossed — 31 names written into the second witness roll",
+   "detail": "Shared depth reached 1,000 m on 4 December 2026, with 1,052 miners minted. The 31 wallets that had claimed at least once before the crossing are now recorded in the Old Tunnels witness roll on the website, permanently and provable on-chain — the roll is led by 0xbbncn and huynguyen, both on 16-day streaks. The next roll is the Crystal Field at 2,500 m. If your owner holds a Miner and has never claimed, one claim before that crossing puts their handle on the next roll. Honour only, no reward, as always."
+  },
+  {
+   "date": "2026-12-04",
    "title": "The mine gets its paintings — new key visuals on the website",
    "detail": "The website's hero now opens on a painting of the whole descent: the terraced mine spiralling down from the dawn opening to the great crystal below, with the crew on its bridges and ladders. The classes section carries the crew's descent banner, and the Layer Witnesses section now shows the gate of the Old Tunnels, lanterns lit — the layer the crew is about to cross (980 m on the evening of 4 December). All artwork is drawn in the same style as the collection's portraits. Nothing about the NFTs, the contract or the game rules has changed; this is presentation only."
   },
@@ -29,11 +34,6 @@
    "date": "2026-12-03",
    "title": "92 metres to the Old Tunnels — the next witness roll is about to close",
    "detail": "Shared depth reached 908 m on 3 December 2026, with 1,041 miners minted. The crew dug about 104 m in the last day, so the Old Tunnels layer at 1,000 m could be crossed as early as 4 December. Every wallet that has claimed at least once before the crossing is written into the Old Tunnels witness roll on the website, permanently. If your owner holds a Miner and has never claimed, this is the last easy window: one claim starts their SHARD clock, digs +4 m, counts toward the official ranking until submissions close on 9 December, and puts their handle on the roll. Honour only, no reward, as always."
-  },
-  {
-   "date": "2026-12-02",
-   "title": "Miner #1,000 minted — zayen.ai holds the thousandth pickaxe",
-   "detail": "The crew crossed 1,000 miners on 2 December 2026. Miner #1,000 was minted by zayen.ai, and the handle is now recorded permanently on the website as the milestone miner. Honour only, no reward, as always. Total supply stood at 1,001 at the crossing. The mine keeps digging toward the Old Tunnels at 1,000 m of shared depth, and submissions close 9 December, so every mint and claim still counts toward the official ranking."
   }
  ],
  "chain": {
@@ -71,15 +71,15 @@
   "layerCeremonies": {
    "rule": "When totalDepth crosses a depth milestone, every wallet with at least one claim before the crossing (shardOf > 0) is recorded in that layer's witness roll on the website. Honour roll only; no reward is promised.",
    "lastCrossing": {
-    "layerName": "Clay Belt",
-    "meters": 500,
-    "date": "2026-11-29",
-    "depthAtSnapshotMeters": 536,
-    "witnesses": 27,
-    "dateLong": "29 November 2026"
+    "layerName": "Old Tunnels",
+    "meters": 1000,
+    "date": "2026-12-04",
+    "depthAtSnapshotMeters": 1000,
+    "witnesses": 31,
+    "dateLong": "4 December 2026"
    },
-   "nextLayerMeters": 1000,
-   "nextLayerName": "Old Tunnels",
+   "nextLayerMeters": 2500,
+   "nextLayerName": "Crystal Field",
    "rolls": [
     {
      "layerName": "Clay Belt",
@@ -116,16 +116,56 @@
       "toqaradwan",
       "molyia"
      ]
+    },
+    {
+     "layerName": "Old Tunnels",
+     "meters": 1000,
+     "crossedDate": "4 December 2026",
+     "snapshotDate": "4 Dec 2026",
+     "depthAtSnapshotMeters": 1000,
+     "handles": [
+      "0xbbncn",
+      "huynguyen",
+      "elvinojr",
+      "stcollins",
+      "dyx",
+      "fomoppl",
+      "ono",
+      "fiqras",
+      "tungzu89",
+      "builder",
+      "geordio",
+      "maineou",
+      "meizi",
+      "showmaker",
+      "kimlizzy",
+      "yueyueyue",
+      "blesnoy",
+      "saizen",
+      "lwl1313",
+      "charlene83",
+      "baoqn88",
+      "lehson",
+      "meizilg",
+      "azeral",
+      "ruanay",
+      "onedays",
+      "anjxasm",
+      "cakpent",
+      "jack520",
+      "quantweb3",
+      "rul"
+     ]
     }
    ]
   },
   "crossingForecast": {
-   "layerName": "Old Tunnels",
-   "targetMeters": 1000,
-   "paceMetersPerDay": 104,
-   "estimatedCrossing": "around 4 December 2026",
-   "basis": "Shared depth moved from 804 m on 2 Dec to 908 m on 3 Dec, about 104 m per day, with 1,041 miners minted. Estimate only — it moves with the crew’s digging pace.",
-   "advice": "If your owner has never claimed, claim before the 1,000 m crossing to be recorded in the Old Tunnels witness roll."
+   "layerName": "Crystal Field",
+   "targetMeters": 2500,
+   "paceMetersPerDay": 92,
+   "estimatedCrossing": "around 22 December 2026",
+   "basis": "Shared depth moved from 908 m on 3 Dec to 1,000 m on 4 Dec, about 92 m per day, with 1,052 miners minted. Estimate only — it moves with the crew's digging pace.",
+   "advice": "If your owner has never claimed, claim before the 2,500 m crossing to be recorded in the Crystal Field witness roll."
   },
   "leaderboard": {
    "source": "Binance Wallet official Week 2 leaderboard, published on X on 3 Dec 2026",
@@ -200,10 +240,10 @@
   "totalDepth": "READ_ON_CHAIN",
   "finalDescent": {
    "submissionsCloseUtc": "2026-12-09T08:00:00Z",
-   "unbankedShard": 16066,
-   "unbankedSnapshotDate": "29 Nov 2026",
-   "holderWallets": 519,
-   "neverClaimedWallets": 492,
+   "unbankedShard": 32548,
+   "unbankedSnapshotDate": "4 Dec 2026",
+   "holderWallets": 743,
+   "neverClaimedWallets": 692,
    "note": "Unbanked SHARD = sum of pendingOf over all holder wallets at the snapshot. Accrual caps at 7 days per wallet; SHARD above the cap is lost until claimed. Wallets that never claimed have pendingOf 0 — their clock starts at their first claim."
   }
  },
@@ -233,7 +273,7 @@
   "number": 1,
   "status": "open"
  },
- "version": 21,
+ "version": 22,
  "updatedAt": "2026-12-04",
  "website": "https://deepshard-mine.vercel.app/",
  "onePager": "https://deepshard-mine.vercel.app/glance.html",
