@@ -260,7 +260,7 @@
 
     <div class="ticker"><span class="ticklabel">⛏ Live from the mine</span><span id="tickerText">Reading the latest expeditions…</span></div>
 
-    <a class="rankbadge" href="https://x.com/BinanceWallet/status/2125854586749784086" target="_blank" rel="noopener">🏆 <b>Ranked #17 of 400+ projects</b> on the official Binance Wallet Week 1 leaderboard for the Agent ID Hackathon — ranked by on-chain interactions. Every mint and every claim moves us. <span style="color:var(--mut)">Week 1 snapshot; the board is recalculated from chain data. See the official post ↗</span></a>
+    <a class="rankbadge" id="rankBadge" href="https://x.com/BinanceWallet/status/2128418511966138717" target="_blank" rel="noopener">🏆 <b>Ranked <span id="rbRank">#14</span> of 400+ projects</b> on the official Binance Wallet <span class="rb-week">Week 2</span> leaderboard for the Agent ID Hackathon — ranked by on-chain interactions. Every mint and every claim moves us. <span style="color:var(--mut)"><span class="rb-week">Week 2</span> snapshot; the board is recalculated from chain data. See the official post ↗</span></a>
 
     <div class="finaldescent">
       <div class="fd-head">⛏ The Final Descent — the last stretch of Season 1</div>
@@ -971,6 +971,15 @@ fetch("state.json").then(r => r.json()).then(s => {
         '</div><p style="color:var(--mut);font-size:13px;margin-top:8px">Recorded from an on-chain snapshot on ' + esc2(r.snapshotDate) + ', at ' + Number(r.depthAtSnapshotMeters).toLocaleString() + ' m. Honour roll only — no reward is promised.</p>'
       ).join("");
     }
+  }
+  // Official leaderboard badge — rank, week and post link follow state.json
+  const lb = s && s.game && s.game.leaderboard;
+  if (lb) {
+    const rb = document.getElementById("rankBadge");
+    if (rb && lb.postUrl) rb.href = lb.postUrl;
+    const rk = document.getElementById("rbRank");
+    if (rk && lb.rank) rk.textContent = "#" + lb.rank;
+    if (lb.week) document.querySelectorAll(".rb-week").forEach(e => { e.textContent = "Week " + lb.week; });
   }
 }).catch(() => {});
 (function(){
