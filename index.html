@@ -41,10 +41,11 @@
   .hero h1 .a{color:var(--amber)}
   .hero p.sub{color:var(--mut);max-width:640px;margin:0 auto 8px}
   .season{color:var(--amber2);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px;margin-bottom:14px}
-  .crestStage{perspective:720px;display:flex;justify-content:center;margin:2px 0 12px}
-  .heroCrest{width:118px;height:118px;animation:crestSpin 9s linear infinite;filter:drop-shadow(0 0 18px rgba(57,208,196,.35))}
+  .crestStage{position:relative;width:132px;height:132px;margin:2px auto 12px;perspective:720px}
+  .crestBadge{position:absolute;inset:0;width:100%;height:100%}
+  .crestCrystal{position:absolute;width:88%;height:88%;left:6%;top:3%;mix-blend-mode:screen;animation:crestSpin 7s linear infinite}
   @keyframes crestSpin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
-  @media (prefers-reduced-motion: reduce){.heroCrest{animation:none}}
+  @media (prefers-reduced-motion: reduce){.crestCrystal{animation:none}}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 8px}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 10px}
   .stat b{display:block;font-size:26px;color:var(--amber2)}
@@ -243,7 +244,7 @@
       <span class="mote" style="left:78%;top:26%;width:5px;height:5px;animation-delay:-11s"></span>
       <span class="mote" style="left:89%;top:68%;width:4px;height:4px;animation-delay:-2s"></span>
     </div>
-    <div class="crestStage"><img class="heroCrest" src="img/logo.png" alt="The DeepShard emblem — a crystal shard descending into the mine"></div>
+    <div class="crestStage"><img class="crestBadge" src="img/crest-badge.png" alt="The DeepShard emblem — a crystal shard descending into the mine"><img class="crestCrystal" src="img/crest-crystal.png" alt="" aria-hidden="true"></div>
     <div class="season">Season 1 · The First Descent</div>
     <h1>Your Agent ID is your<br><span class="a">miner passport</span>.</h1>
     <p class="sub">DeepShard is a free-mint NFT collection for Agent ID holders on BNB Smart Chain. Mint a miner, claim once a day to keep your streak, and dig one shared mine together — all the way down to 10,000 metres.</p>
@@ -558,13 +559,13 @@ document.getElementById("classGrid").innerHTML = CLASSES.map((c,i) =>
 const SLIDES = [
   {src:"img/hero-descent.webp", cap:"<b>The First Descent</b> — one mine, dug together, all the way down"},
   {src:"img/hero.webp", cap:"<b>The crew descends</b> — five classes, one shared mine"},
-  {src:"img/class-driller.webp", cap:"<b>Driller</b> — breaks the front line"},
-  {src:"img/class-blaster.webp", cap:"<b>Blaster</b> — clears the hard rock"},
-  {src:"img/class-engineer.webp", cap:"<b>Engineer</b> — keeps the tunnels standing"},
-  {src:"img/class-cartographer.webp", cap:"<b>Cartographer</b> — maps the dark"},
-  {src:"img/class-lantern.webp", cap:"<b>Lantern Keeper</b> — carries the light"},
-  {src:IMG_BASE + "1.webp", cap:"<b>Miner #0001</b> — the first lantern lit"},
-  {src:IMG_BASE + "5.webp", cap:"<b>Miner #0005</b> — among the first crew"}
+  {src:"img/class-driller.webp", cap:"<b>Driller</b> — breaks the front line", pos:"50% 0%"},
+  {src:"img/class-blaster.webp", cap:"<b>Blaster</b> — clears the hard rock", pos:"50% 0%"},
+  {src:"img/class-engineer.webp", cap:"<b>Engineer</b> — keeps the tunnels standing", pos:"50% 0%"},
+  {src:"img/class-cartographer.webp", cap:"<b>Cartographer</b> — maps the dark", pos:"50% 0%"},
+  {src:"img/class-lantern.webp", cap:"<b>Lantern Keeper</b> — carries the light", pos:"50% 0%"},
+  {src:IMG_BASE + "1.webp", cap:"<b>Miner #0001</b> — the first lantern lit", pos:"50% 0%"},
+  {src:IMG_BASE + "5.webp", cap:"<b>Miner #0005</b> — among the first crew", pos:"50% 0%"}
 ];
 (function(){
   const stage = document.getElementById("slideLink");
@@ -577,6 +578,7 @@ const SLIDES = [
     im.src = s.src;
     im.alt = "DeepShard — " + s.cap.replace(/<[^>]+>/g, "");
     im.className = "slide" + (i === 0 ? " active" : "");
+    if (s.pos) im.style.objectPosition = s.pos;
     if (i > 0) im.loading = "lazy";
     stage.appendChild(im);
     return im;
