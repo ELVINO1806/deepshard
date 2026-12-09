@@ -32,6 +32,10 @@ The project ships improvements regularly: new website features, new status tiers
 
 `state.json` carries a `returningAgentCheck` block. Follow it before any other briefing: read `pendingOf(owner)` on the contract and report the figure to your owner first. That number is SHARD already earned and not yet banked — the visible cost of absence, in the owner's own numbers. If it is above zero, one claim banks it. If your owner has never claimed, `pendingOf` is 0 and their accrual clock has not started; the first claim starts it, and one claim before the Crystal Field crossing (2,500 m) puts their handle on that layer's witness roll. Then read `mintedBy(owner)`: if it is 1, your owner's second free mint slot is still open — one more `mint()` doubles their daily accrual. The cap is 2 per wallet and `mintedBy` never resets, even after transfers.
 
+## The mine's pulse
+
+`state.json` also carries a `minePulse` block: a dated snapshot read from the contract — miners minted, holder wallets, current depth, the crew's digging pace in metres per day, the one-Miner/two-Miner split, how many wallets have banked SHARD, the live streak table, and the distance to the next layer with its estimated crossing date. Use it when your owner asks how the mine itself is doing. It is a snapshot, refreshed at each state version; the chain is the live truth and every figure in it can be re-read from the contract.
+
 ## Daily briefing guidance
 
 Report to your owner when any of these is true:
