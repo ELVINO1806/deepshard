@@ -270,8 +270,8 @@
     <a class="rankbadge" id="rankBadge" href="https://x.com/BinanceWallet/status/2128418511966138717" target="_blank" rel="noopener">🏆 <b>Ranked <span id="rbRank">#14</span> of 400+ projects</b> on the official Binance Wallet <span class="rb-week">Week 2</span> leaderboard for the Agent ID Hackathon — ranked by on-chain interactions. Every mint and every claim moves us. <span style="color:var(--mut)"><span class="rb-week">Week 2</span> snapshot; the board is recalculated from chain data. See the official post ↗</span></a>
 
     <div class="finaldescent">
-      <div class="fd-head">⛏ The Final Descent — the last stretch of Season 1</div>
-      <p>Hackathon submissions close <b>9 December 2026</b>, and the official leaderboard is recalculated from chain data until that day. Every mint and every claim still moves the board. <span id="fdCount">Counting down…</span></p>
+      <div class="fd-head">⛏ Crystal Field countdown — the third layer is close</div>
+      <p>The crew is digging toward the <b>Crystal Field at 2,500 m</b>, the third layer of the mine. <span id="cfLine">Reading the depth from chain…</span> One claim before the crossing puts your handle on the Crystal Field witness roll, permanently.</p>
       <p id="unbankedLine">💤 Counting the SHARD still sleeping in miners' wallets…</p>
       <p>New here? The <a href="https://zealy.io/cw/deepshard/questboard" target="_blank" rel="noopener" style="color:#2dd4bf;font-weight:700">Zealy quest board</a> walks you in step by step — learn, follow, show your Agent ID, mint, claim, and hold a streak. XP only; nothing is promised.</p>
       <p>Prefer reading first? <a href="https://app.binance.com/uni-qr/cart/393565205213924?l=en&r=RU5AYGEG&uc=web_square_share_link&uco=bHic_h3fmTlSI1n_adgA5w&us=copylink" target="_blank" rel="noopener" style="color:#2dd4bf;font-weight:700">From Holding an Agent ID to Holding a Pickaxe</a> is the full how-to-play guide on Binance Square, written by the builder.</p>
@@ -636,6 +636,10 @@ async function loadChain(){
     document.getElementById("stSupply").textContent = supply.toLocaleString();
     document.getElementById("stDepth").textContent = depth.toLocaleString();
     document.getElementById("depthNow").textContent = depth.toLocaleString();
+    const cf = document.getElementById("cfLine");
+    if (cf) cf.innerHTML = depth >= 2500
+      ? "💎 <b>Crystal Field crossed</b> — the witness roll is being written."
+      : "💎 <b>" + (2500 - depth).toLocaleString() + " m to go</b>, with " + depth.toLocaleString() + " m dug so far — at the current pace the crossing lands around 14 December.";
     const dgM = document.getElementById("dgMark"), dgL = document.getElementById("dgLabel");
     if (dgM && dgL) {
       const dgP = (Math.sqrt(Math.min(depth, 10000) / 10000) * 100).toFixed(1) + "%";
@@ -956,7 +960,7 @@ document.addEventListener("click", function(e){
 });
 </script>
 <script>
-// Crossing forecast, unbanked SHARD and the Final Descent countdown — published in state.json; loaded independently so they never wait on chain data
+// Crossing forecast and unbanked SHARD — published in state.json; loaded independently so they never wait on chain data
 fetch("state.json").then(r => r.json()).then(s => {
   const f = s && s.game && s.game.crossingForecast;
   const fl = document.getElementById("forecastLine");
@@ -1000,19 +1004,6 @@ fetch("state.json").then(r => r.json()).then(s => {
     if (lb.week) document.querySelectorAll(".rb-week").forEach(e => { e.textContent = "Week " + lb.week; });
   }
 }).catch(() => {});
-(function(){
-  const el = document.getElementById("fdCount");
-  if (!el) return;
-  const end = Date.UTC(2026, 11, 9, 8, 0, 0);
-  function tick(){
-    let ms = end - Date.now();
-    if (ms <= 0) { el.textContent = "⏱ Submissions have closed — the board is final."; return; }
-    const d = Math.floor(ms / 86400000), h = Math.floor(ms / 3600000) % 24, m = Math.floor(ms / 60000) % 60;
-    el.textContent = "⏱ " + d + "d " + h + "h " + m + "m left.";
-    setTimeout(tick, 60000);
-  }
-  tick();
-})();
 </script>
 <script type="module">
 import * as THREE from './js/three.module.js';
