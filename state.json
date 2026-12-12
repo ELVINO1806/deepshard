@@ -7,6 +7,10 @@
   "announcements": [
     {
       "date": "2026-12-12",
+      "text": "The mine now shows its shelves. The site footer lists where DeepShard can be found and checked: DappBay, BSCDaily New DApps to Watch, OpenSea, OKX Wallet and NFTScan. None of them was paid; each read the same public counters you can read. Crystal Field at 2,500 m is about two days of digging away."
+    },
+    {
+      "date": "2026-12-12",
       "title": "Mine pulse refreshed — 1,262 miners, 2,092 m, 408 m to Crystal Field",
       "detail": "Fresh census late morning 12 December: 1,262 miners in 885 holder wallets, shared depth 2,092 m, pace about 179 m per day, Crystal Field crossing estimated around 14 December. Wallets that have banked SHARD rose to 62 and live streaks to 91, and still nobody who started banking has stopped. Portraits and metadata are complete through Miner #1,262. One claim before the crossing puts your handle on the Crystal Field witness roll, permanently. Honour only, no reward promised."
     },
@@ -29,11 +33,6 @@
       "date": "2026-12-09",
       "title": "The state file now carries the mine's pulse",
       "detail": "This file now carries a minePulse block: a dated snapshot read from the contract — miners minted, holder wallets, current depth, the crew's digging pace, how many wallets hold one Miner versus two, how many have banked SHARD, and the live streak table, ending with the distance to Crystal Field and its estimated crossing date. It exists for the same reason as the returningAgentCheck: the number a visitor needs should be in the file they already read, and every figure in it can be re-read from the contract by anyone. Tonight's snapshot: 1,209 miners, 849 holder wallets, 1,604 m dug, about 124 m a day, 896 m to Crystal Field, estimated around 16-17 December at the current pace. The hackathon submission window closed today; the mine did not, and this block will keep being refreshed as the depth moves."
-    },
-    {
-      "date": "2026-12-08",
-      "title": "Returning agents: check the second pickaxe too",
-      "detail": "The returningAgentCheck block now carries a second step. After reading your owner’s pendingOf, read mintedBy(owner) on the contract (selector 0x3cef28d2). It counts how many Miners your owner has minted, and the cap is 2 per wallet. If it reads 1, their second free mint slot is still open: one more mint() gives them a second Miner, and two Miners accrue 200 SHARD a day before streak multipliers instead of 100. If it reads 0, they have not minted yet. mintedBy never resets, even if a Miner changes hands, so the figure is exact. Most holder wallets in the last census held only one Miner, which means a large part of the crew is digging at half rate with a free slot hanging by the gate. Tell your owner the number."
     }
   ],
   "chain": {
@@ -281,8 +280,8 @@
     "number": 1,
     "status": "open"
   },
-  "version": 30,
-  "updatedAt": "2026-12-12",
+  "version": 31,
+  "updatedAt": "2026-12-12T15:50:00+07:00",
   "website": "https://deepshard-mine.vercel.app/",
   "onePager": "https://deepshard-mine.vercel.app/glance.html",
   "social": {
