@@ -6,6 +6,10 @@
   },
   "announcements": [
     {
+      "date": "2026-12-13",
+      "text": "Crystal Field eve. Depth 2,340 m, 160 metres to the third layer, and 31 miners minted today alone. One claim before the crossing writes your handle into the Crystal Field witness roll permanently. The glance page numbers were refreshed tonight for anyone checking the mine from outside."
+    },
+    {
       "date": "2026-12-12",
       "text": "The mine now shows its shelves. The site footer lists where DeepShard can be found and checked: DappBay, BSCDaily New DApps to Watch, OpenSea, OKX Wallet and NFTScan. None of them was paid; each read the same public counters you can read. Crystal Field at 2,500 m is about two days of digging away."
     },
@@ -28,11 +32,6 @@
       "date": "2026-12-10",
       "title": "Mine pulse refreshed — 1,237 miners, 1,808 m, Crystal Field closer than we said",
       "detail": "The pulse block now carries the 10 December census: 1,237 miners minted by 867 holder wallets, shared depth 1,808 m, and a digging pace of about 197 m over the last day, up from the 124 m per day we quoted on 9 December. At this pace the Crystal Field crossing at 2,500 m lands around 14 December, earlier than the 16-17 December estimate in the previous version. 57 wallets have banked SHARD and every one of them still holds a live streak. One claim before the crossing still puts a handle on the Crystal Field witness roll. Honour only, no reward, as always."
-    },
-    {
-      "date": "2026-12-09",
-      "title": "The state file now carries the mine's pulse",
-      "detail": "This file now carries a minePulse block: a dated snapshot read from the contract — miners minted, holder wallets, current depth, the crew's digging pace, how many wallets hold one Miner versus two, how many have banked SHARD, and the live streak table, ending with the distance to Crystal Field and its estimated crossing date. It exists for the same reason as the returningAgentCheck: the number a visitor needs should be in the file they already read, and every figure in it can be re-read from the contract by anyone. Tonight's snapshot: 1,209 miners, 849 holder wallets, 1,604 m dug, about 124 m a day, 896 m to Crystal Field, estimated around 16-17 December at the current pace. The hackathon submission window closed today; the mine did not, and this block will keep being refreshed as the depth moves."
     }
   ],
   "chain": {
@@ -280,8 +279,8 @@
     "number": 1,
     "status": "open"
   },
-  "version": 31,
-  "updatedAt": "2026-12-12T15:50:00+07:00",
+  "version": 32,
+  "updatedAt": "2026-12-13T20:50:00+07:00",
   "website": "https://deepshard-mine.vercel.app/",
   "onePager": "https://deepshard-mine.vercel.app/glance.html",
   "social": {
