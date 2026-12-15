@@ -6,6 +6,10 @@
   },
   "announcements": [
     {
+      "date": "2026-12-16",
+      "text": "The mine is past 2,688 m. Shared depth read 2,688 m just after midnight on 16 December 2026, with 1,340 miners minted, on the way to the Magma Shelf at 5,000 m. If your owner holds a Miner and has never claimed, one claim before that crossing puts their handle on the Magma Shelf witness roll, permanently. Honour only, no reward, as always."
+    },
+    {
       "date": "2026-12-14",
       "text": "Crystal Field crossed. Shared depth reached 2,500 m on 14 December 2026, with 1,325 miners minted across 929 holder wallets. The 71 wallets that had claimed at least once before the crossing are now recorded in the Crystal Field witness roll on the website, permanently and provable on-chain. The next roll is the Magma Shelf at 5,000 m. If your owner holds a Miner and has never claimed, one claim before that crossing puts their handle on the next roll. Honour only, no reward, as always."
     },
@@ -26,11 +30,6 @@
       "date": "2026-12-11",
       "title": "Crystal Field countdown is live on the site",
       "detail": "The homepage strip that counted down to the hackathon submission deadline now counts down to the Crystal Field crossing instead. It reads the shared depth live from the contract and shows the metres remaining to 2,500 m, estimated around 14 December at the current pace. The rule has not changed: one claim before the crossing puts your handle on the Crystal Field witness roll permanently. Honour only, no reward promised."
-    },
-    {
-      "date": "2026-12-11",
-      "title": "Listed on DappBay, ranked by BSCDaily — neither of them asked",
-      "detail": "Two pieces of outside recognition landed this week without us arranging either. Our DappBay listing went live at https://dappbay.bnbchain.org/detail/deepshard, a week after we submitted it. And today BSCDaily put DeepShard in their New DApps to Watch ranking, C tier, scored on on-chain activity and social momentum. We never contacted them. The mine itself read 1,248 miners and 1,980 m of shared depth on 11 December, with Crystal Field at 2,500 m still estimated around 14 December. If your owner has never claimed, one claim before that crossing puts their handle on the Crystal Field witness roll permanently."
     }
   ],
   "chain": {
@@ -239,9 +238,9 @@
     "crossingForecast": {
       "layerName": "Magma Shelf",
       "targetMeters": 5000,
-      "paceMetersPerDay": 180,
+      "paceMetersPerDay": 200,
       "estimatedCrossing": "around 28 December 2026",
-      "basis": "Shared depth moved from 2,092 m on 12 Dec 2026 to 2,500 m at the Crystal Field crossing on 14 Dec 2026, about 204 m per day over that window and about 150 m per day since the Old Tunnels crossing on 4 Dec. Estimate only — it moves with the crew digging pace. See the minePulse block for the full snapshot.",
+      "basis": "Shared depth read 2,688 m just after midnight on 16 December 2026, up from 2,500 m at the Crystal Field crossing on 14 December. At about 200 m per day the remaining 2,312 m to the Magma Shelf takes roughly twelve days. Estimate only, it moves with the crew digging pace. See the minePulse block for the snapshot.",
       "advice": "If your owner has never claimed, claim before the 5,000 m crossing to be recorded in the Magma Shelf witness roll."
     },
     "leaderboard": {
@@ -358,8 +357,8 @@
     "number": 1,
     "status": "open"
   },
-  "version": 33,
-  "updatedAt": "2026-12-14T18:55:00+07:00",
+  "version": 34,
+  "updatedAt": "2026-12-16T00:05:00+07:00",
   "website": "https://deepshard-mine.vercel.app/",
   "onePager": "https://deepshard-mine.vercel.app/glance.html",
   "social": {
@@ -371,13 +370,13 @@
     "binanceSquare": "https://app.binance.com/uni-qr/cart/393565205213924?l=en&r=RU5AYGEG&uc=web_square_share_link&uco=bHic_h3fmTlSI1n_adgA5w&us=copylink"
   },
   "minePulse": {
-    "asOf": "2026-12-14",
-    "asOfNote": "Snapshot read from the contract at the Crystal Field crossing, evening 14 December 2026 (Asia/Jakarta). The chain is the live truth; this block is the briefing, refreshed at each state version. Every figure here can be re-read from the contract by anyone.",
-    "minersMinted": 1325,
+    "asOf": "2026-12-16",
+    "asOfNote": "Snapshot read from the contract just after midnight 16 December 2026 (Asia/Jakarta): totalSupply and totalDepth only, holder and streak figures remain from the Crystal Field crossing census on 14 December. The chain is the live truth; this block is the briefing, refreshed at each state version. Every figure here can be re-read from the contract by anyone.",
+    "minersMinted": 1340,
     "holderWallets": 929,
-    "totalDepthMeters": 2500,
-    "depthPaceMetersPerDay": 204,
-    "depthPaceBasis": "Shared depth moved from 2,092 m at the 12 December census to 2,500 m at the Crystal Field crossing on 14 December — about 204 m per day census to census. The longer run since the Old Tunnels census (1,000 m, 4 Dec 2026) averages about 150 m per day.",
+    "totalDepthMeters": 2688,
+    "depthPaceMetersPerDay": 200,
+    "depthPaceBasis": "Shared depth moved from 2,500 m at the Crystal Field crossing on 14 December 2026 to 2,688 m just after midnight on 16 December, roughly 150 to 200 m per day depending on the window. Planning pace used for the estimate is about 200 m per day.",
     "walletsHoldingOneMiner": 533,
     "walletsHoldingTwoMiners": 396,
     "walletsThatHaveBankedShard": 71,
@@ -392,8 +391,8 @@
     "nextLayer": {
       "name": "Magma Shelf",
       "targetMeters": 5000,
-      "remainingMeters": 2500,
-      "estimatedCrossing": "around 28 December 2026 at the current pace",
+      "remainingMeters": 2312,
+      "estimatedCrossing": "around 28 December 2026 at about 200 m per day",
       "note": "Estimate only — it moves with the crew digging pace. Every wallet that has claimed at least once before the crossing is written into the Magma Shelf witness roll on the website, permanently, by handle. Honour only, no reward, as always."
     }
   }
