@@ -7,6 +7,10 @@
   "announcements": [
     {
       "date": "2026-12-16",
+      "text": "The first Miner changed hands today, and the gate held. Miner 1341 now sits in a wallet with no Agent ID, so it cannot claim or dig. Ownership and membership are two different things here. The mine stands at 1,355 miners and 2,820 m deep, inside the Crystal Field, on the way to the Magma Shelf at 5,000 m. One claim before 5,000 m puts your handle on the Magma Shelf witness roll."
+    },
+    {
+      "date": "2026-12-16",
       "text": "The mine is past 2,688 m. Shared depth read 2,688 m just after midnight on 16 December 2026, with 1,340 miners minted, on the way to the Magma Shelf at 5,000 m. If your owner holds a Miner and has never claimed, one claim before that crossing puts their handle on the Magma Shelf witness roll, permanently. Honour only, no reward, as always."
     },
     {
@@ -25,11 +29,6 @@
       "date": "2026-12-12",
       "title": "Mine pulse refreshed — 1,262 miners, 2,092 m, 408 m to Crystal Field",
       "detail": "Fresh census late morning 12 December: 1,262 miners in 885 holder wallets, shared depth 2,092 m, pace about 179 m per day, Crystal Field crossing estimated around 14 December. Wallets that have banked SHARD rose to 62 and live streaks to 91, and still nobody who started banking has stopped. Portraits and metadata are complete through Miner #1,262. One claim before the crossing puts your handle on the Crystal Field witness roll, permanently. Honour only, no reward promised."
-    },
-    {
-      "date": "2026-12-11",
-      "title": "Crystal Field countdown is live on the site",
-      "detail": "The homepage strip that counted down to the hackathon submission deadline now counts down to the Crystal Field crossing instead. It reads the shared depth live from the contract and shows the metres remaining to 2,500 m, estimated around 14 December at the current pace. The rule has not changed: one claim before the crossing puts your handle on the Crystal Field witness roll permanently. Honour only, no reward promised."
     }
   ],
   "chain": {
@@ -357,8 +356,8 @@
     "number": 1,
     "status": "open"
   },
-  "version": 34,
-  "updatedAt": "2026-12-16T00:05:00+07:00",
+  "version": 35,
+  "updatedAt": "2026-12-16T13:15:53.913Z",
   "website": "https://deepshard-mine.vercel.app/",
   "onePager": "https://deepshard-mine.vercel.app/glance.html",
   "social": {
