@@ -12,11 +12,11 @@
 <meta property="og:title" content="DeepShard — The First Descent">
 <meta property="og:description" content="A free-mint miners' collection for Agent ID holders on BNB Smart Chain. Mint a miner, claim daily, and dig one shared mine to 10,000 metres. SHARD is an in-game points record, not a token.">
 <meta property="og:url" content="https://deepshard-mine.vercel.app/">
-<meta property="og:image" content="https://deepshard-mine.vercel.app/img/hero.webp">
+<meta property="og:image" content="https://elvino1806.github.io/deepshard/images/cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DeepShard — The First Descent">
 <meta name="twitter:description" content="A free-mint miners' collection for Agent ID holders on BNB Smart Chain. Mint a miner, claim daily, and dig one shared mine to 10,000 metres.">
-<meta name="twitter:image" content="https://deepshard-mine.vercel.app/img/hero.webp">
+<meta name="twitter:image" content="https://elvino1806.github.io/deepshard/images/cover.webp">
 <style>
   :root{
     --bg:#0b0e14; --bg2:#10141f; --card:#141926; --line:#232b3f;
@@ -219,6 +219,38 @@
   #sceneLightbox img{max-width:min(1100px,94vw);max-height:82vh;border-radius:12px;border:1px solid var(--amber)}
   #sceneLightbox .cap{color:var(--ink);margin-top:12px;font-size:16px}
   #sceneLightbox .x{position:absolute;top:16px;right:22px;background:none;border:none;color:#fff;font-size:34px;cursor:pointer}
+
+  /* --- V2 redesign --- */
+  header{background:rgba(16,20,31,.82);backdrop-filter:blur(14px)}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo img{width:36px;height:36px;border-radius:50%;object-fit:cover;box-shadow:0 0 16px rgba(57,208,196,.45)}
+  .hero.v2{padding:0 0 44px;margin-top:22px;border-radius:24px;overflow:hidden;border:1px solid #2b3550;box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 60px rgba(57,208,196,.08);background:#0a0d15}
+  .hero-cover{position:relative;min-height:520px;display:flex;align-items:flex-end;justify-content:center;text-align:center}
+  .hero-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+  .hero-cover .motes{z-index:1}
+  .hero-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,17,.18) 0%,rgba(7,10,17,.05) 38%,rgba(7,10,17,.78) 78%,#0a0d15 100%)}
+  .hero-inner{position:relative;z-index:2;padding:120px 24px 34px;max-width:820px}
+  .hero-inner .crestStage{width:96px;height:96px;margin:0 auto 10px;filter:drop-shadow(0 0 22px rgba(245,185,66,.55))}
+  .hero h1.bigtitle{font-size:clamp(52px,9vw,92px);letter-spacing:.5px;line-height:1;margin:4px 0 10px;text-shadow:0 6px 34px rgba(0,0,0,.8)}
+  .hero h1.bigtitle .a{background:linear-gradient(92deg,var(--amber),var(--amber2),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.tagline{font-size:clamp(17px,2.6vw,22px);color:#eef2fa;font-weight:600;text-shadow:0 2px 16px rgba(0,0,0,.85);margin:0 auto 6px}
+  .hero-body{padding:8px 28px 0}
+  .stats{gap:14px;margin:26px 0 10px}
+  .stat{background:linear-gradient(180deg,#171e30,#111726);border-color:#2b3550;border-radius:18px;padding:20px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .stat b{font-size:32px;text-shadow:0 0 18px rgba(245,185,66,.35)}
+  .cta button{border-radius:999px;padding:15px 32px;transition:transform .15s,box-shadow .15s}
+  .btn-mint{box-shadow:0 8px 30px rgba(245,185,66,.35)}
+  .cta button:hover{transform:translateY(-2px)}
+  section{padding:64px 0 14px}
+  h2{font-size:32px}
+  .rarity-banner{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:8px;padding:30px;border-radius:22px;border:1px solid #4a3a14;background:radial-gradient(ellipse 70% 120% at 12% 50%,rgba(245,185,66,.16),transparent 60%),radial-gradient(ellipse 60% 120% at 92% 50%,rgba(57,208,196,.14),transparent 60%),linear-gradient(180deg,#171c2c,#10141f);text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+  .rarity-banner:hover{transform:translateY(-3px);border-color:var(--amber);text-decoration:none}
+  .rarity-banner h2{margin:2px 0 6px}
+  .rarity-banner p{color:var(--mut);max-width:640px}
+  .rarity-banner .go{margin-left:auto;background:var(--amber);color:#191203;font-weight:800;border-radius:999px;padding:13px 26px;white-space:nowrap;box-shadow:0 8px 30px rgba(245,185,66,.35)}
+  .descent-video,.scene{border-radius:18px}
+  .descent-video{box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  @media(max-width:720px){.hero-cover{min-height:440px}.hero-body{padding:4px 16px 0}.rarity-banner .go{margin-left:0}}
 </style>
 </head>
 <body>
@@ -237,7 +269,7 @@
 </div>
 <header>
   <div class="wrap hbar">
-    <div class="logo">Deep<span>Shard</span> ⛏</div>
+    <div class="logo"><img src="img/logo.png" alt="">Deep<span>Shard</span> ⛏</div>
     <span class="chip">Season 1 · The First Descent</span>
     <span class="chip open" id="mintState">Mint open</span>
     <div class="sp"></div>
@@ -246,8 +278,9 @@
 </header>
 
 <div class="wrap">
-  <figure class="scene" style="margin-top:18px"><img src="https://elvino1806.github.io/deepshard/images/cover.webp" alt="A crystal dragon awakening before the DeepShard miner crew" decoding="async" data-cap="DeepShard"></figure>
-  <div class="hero">
+  <div class="hero v2">
+    <div class="hero-cover">
+      <img src="https://elvino1806.github.io/deepshard/images/cover.webp" alt="A crystal dragon awakening before the DeepShard miner crew" decoding="async">
     <div class="motes" aria-hidden="true">
       <span class="mote" style="left:12%;top:22%;width:7px;height:7px"></span>
       <span class="mote" style="left:26%;top:64%;width:5px;height:5px;animation-delay:-4s"></span>
@@ -256,11 +289,16 @@
       <span class="mote" style="left:78%;top:26%;width:5px;height:5px;animation-delay:-11s"></span>
       <span class="mote" style="left:89%;top:68%;width:4px;height:4px;animation-delay:-2s"></span>
     </div>
-    <div class="crestStage"><img class="crestLogo" src="img/logo.png" alt="The DeepShard emblem — a crystal shard descending into the mine"></div>
-    <div class="season">Season 1 · The First Descent</div>
-    <h1>Your Agent ID is your<br><span class="a">miner passport</span>.</h1>
-    <p class="sub">DeepShard is a free-mint NFT collection for Agent ID holders on BNB Smart Chain. Mint a miner, claim once a day to keep your streak, and dig one shared mine together — all the way down to 10,000 metres.</p>
-    <p class="sub">No price. No promises. Just mining.</p>
+      <div class="hero-inner">
+        <div class="crestStage"><img class="crestLogo" src="img/logo.png" alt="The DeepShard emblem — a crystal shard descending into the mine"></div>
+        <div class="season">Season 1 · The First Descent</div>
+        <h1 class="bigtitle">Deep<span class="a">Shard</span></h1>
+        <p class="tagline">Your Agent ID is your miner passport.</p>
+        <p class="sub">A free-mint NFT collection for Agent ID holders on BNB Smart Chain. Mint a miner, claim once a day to keep your streak, and dig one shared mine together — all the way down to 10,000 metres.</p>
+        <p class="sub">No price. No promises. Just mining.</p>
+      </div>
+    </div>
+    <div class="hero-body">
     <div class="slideshow" id="slideshow">
       <a class="stage" id="slideLink" href="img/hero.webp" target="_blank" rel="noopener" title="View full size"></a>
       <div class="slidebar">
@@ -270,9 +308,9 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b id="stSupply">716</b><small>Miners minted / 3,333</small></div>
-      <div class="stat"><b id="stMiners">519</b><small>Miner wallets</small></div>
-      <div class="stat"><b id="stDepth">536</b><small>Metres dug together</small></div>
+      <div class="stat"><b id="stSupply">1,365</b><small>Miners minted / 3,333</small></div>
+      <div class="stat"><b id="stMiners">947</b><small>Miner wallets</small></div>
+      <div class="stat"><b id="stDepth">2,968</b><small>Metres dug · Crystal Field</small></div>
       <div class="stat"><b id="stClassDay">…</b><small>Class of the day (2× depth)</small></div>
     </div>
 
@@ -288,7 +326,7 @@
     </div>
 
     <div class="depthbox">
-      <div class="row"><span>Collective Depth Meter</span><b><span id="depthNow">536</span> / 10,000 m</b></div>
+      <div class="row"><span>Collective Depth Meter</span><b><span id="depthNow">2,968</span> / 10,000 m</b></div>
       <div class="bar"><i id="depthBar"></i></div>
       <div class="miles"><span data-m="100">100 m · Topsoil</span><span data-m="500">500 m · Clay Belt</span><span data-m="1000">1,000 m · Old Tunnels</span><span data-m="2500">2,500 m · Crystal Field</span><span data-m="5000">5,000 m · Magma Shelf</span><span data-m="10000">10,000 m · Rainbow Core</span></div>
       <div class="nextlayer" id="nextLayer"></div>
@@ -321,6 +359,7 @@
       <p class="ym-msg" id="ymQuest" style="display:none"></p>
     </div>
     <div class="status-line" id="txStatus"></div>
+    </div>
   </div>
 
   <section>
@@ -346,6 +385,17 @@
       <figure class="scene"><img src="https://elvino1806.github.io/deepshard/images/scene5.webp" alt="Riding the Crystal Tunnel" loading="lazy" decoding="async" data-cap="Riding the Crystal Tunnel"><figcaption>Riding the Crystal Tunnel</figcaption></figure>
       <figure class="scene"><img src="https://elvino1806.github.io/deepshard/images/scene6.webp" alt="Planting the Banner at Magma Shelf" loading="lazy" decoding="async" data-cap="Planting the Banner at Magma Shelf"><figcaption>Planting the Banner at Magma Shelf</figcaption></figure>
     </div>
+  </section>
+
+  <section>
+    <a class="rarity-banner" href="rarity.html">
+      <div>
+        <div class="kicker">Character first · Gear second</div>
+        <h2>Rarity and <span class="a">Witness Board</span></h2>
+        <p>The six rarest miners in the mine, every trait counted honestly across all 1,365 miners, and the closed roll of the 71 Crystal Field witnesses. Rarity is a supply fact, not a price promise.</p>
+      </div>
+      <span class="go">Open the board ↗</span>
+    </a>
   </section>
 
   <section>
