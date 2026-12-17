@@ -251,6 +251,15 @@
   .descent-video,.scene{border-radius:18px}
   .descent-video{box-shadow:0 18px 50px rgba(0,0,0,.45)}
   @media(max-width:720px){.hero-cover{min-height:440px}.hero-body{padding:4px 16px 0}.rarity-banner .go{margin-left:0}}
+  .banner-rail{display:none}
+  @media(min-width:1280px){
+    body{padding-left:174px}
+    .wrap{max-width:min(1080px,calc(100vw - 300px))}
+    .banner-rail{display:flex;position:fixed;left:12px;top:76px;bottom:14px;width:150px;z-index:9;align-items:flex-end;padding:12px 10px;border:1px solid #4a3a14;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(7,10,17,.04) 0%,rgba(7,10,17,.08) 42%,rgba(7,10,17,.88) 78%,rgba(4,6,10,.96) 100%),url("https://elvino1806.github.io/deepshard/images/banner.webp") center top/cover no-repeat;box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 34px rgba(57,208,196,.12)}
+    .banner-links{display:flex;flex-direction:column;gap:7px;width:100%}
+    .banner-links a{display:block;padding:7px 8px;border:1px solid rgba(245,185,66,.34);border-radius:10px;background:rgba(7,10,17,.72);color:var(--amber2);font-size:12.5px;font-weight:700;line-height:1.25;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.8);backdrop-filter:blur(3px);transition:transform .15s,border-color .15s,background .15s}
+    .banner-links a:hover{transform:translateY(-1px);border-color:var(--amber);background:rgba(23,28,44,.9);text-decoration:none}
+  }
 </style>
 </head>
 <body>
@@ -267,6 +276,17 @@
   <div class="dmark" id="dgMark" style="top:0%"></div>
   <div class="dlabel" id="dgLabel" style="top:0%">…</div>
 </div>
+<aside class="banner-rail" aria-label="DeepShard links">
+  <nav class="banner-links">
+    <a href="https://x.com/geordiomint" target="_blank" rel="noopener">Follow us</a>
+    <a href="https://bscscan.com/address/0xC463960af285b7EDA0909D362Ae31783597C2076" target="_blank" rel="noopener">Contract on BscScan</a>
+    <a href="https://dappbay.bnbchain.org/detail/deepshard" target="_blank" rel="noopener">DappBay</a>
+    <a href="https://x.com/bsc_daily/status/2131297948168532465" target="_blank" rel="noopener">BSCDaily New DApps to Watch</a>
+    <a href="https://opensea.io/collection/deepshard" target="_blank" rel="noopener">OpenSea</a>
+    <a href="https://web3.okx.com/nft/collection/bsc/deepshard" target="_blank" rel="noopener">OKX Wallet</a>
+    <a href="https://bnb.nftscan.com/0xC463960af285b7EDA0909D362Ae31783597C2076" target="_blank" rel="noopener">NFTScan</a>
+  </nav>
+</aside>
 <header>
   <div class="wrap hbar">
     <div class="logo"><img src="img/logo.png" alt="">Deep<span>Shard</span> ⛏</div>
