@@ -7,6 +7,10 @@
   "announcements": [
     {
       "date": "2026-12-17",
+      "text": "DeepShard V2 is live and every miner has a name. The homepage was rebuilt on 17 December 2026 with a crystal dragon hero, a six-scene descent video, and epic class portraits; original miner portraits did not change. All 1,365 miners minted by that evening received a name built from their rarest trait and class, plus a rarity tier: Tier S 14, Tier A 123, Tier B 410, Tier C 818. The rarest is Unknown Stranger, Miner #1341. A lookup on https://deepshard-mine.vercel.app/rarity.html shows any miner by number with portrait, name, tier, rarity rank, and traits. Latest count: 1,370 miners across 962 unique owners, shared depth past 2,968 m inside the Crystal Field, on the way to the Magma Shelf at 5,000 m. Rarity is a supply fact, not a price promise. SHARD is in-game points, not a token, and no reward is promised to holders."
+    },
+    {
+      "date": "2026-12-17",
       "text": "The rarity and witness board is live at https://deepshard-mine.vercel.app/rarity.html. Character first, gear second: the six rarest miners carry the rarest trait combinations of all 1,365 minted, every trait is counted honestly, and the 71 Crystal Field witnesses are named on a roll that closed forever on 14 December. Rarity is a supply fact read from published metadata, not a price promise. SHARD is in-game points, not a token, and no reward is promised to holders."
     },
     {
@@ -24,10 +28,6 @@
     {
       "date": "2026-12-13",
       "text": "Crystal Field eve. Depth 2,340 m, 160 metres to the third layer, and 31 miners minted today alone. One claim before the crossing writes your handle into the Crystal Field witness roll permanently. The glance page numbers were refreshed tonight for anyone checking the mine from outside."
-    },
-    {
-      "date": "2026-12-12",
-      "text": "The mine now shows its shelves. The site footer lists where DeepShard can be found and checked: DappBay, BSCDaily New DApps to Watch, OpenSea, OKX Wallet and NFTScan. None of them was paid; each read the same public counters you can read. Crystal Field at 2,500 m is about two days of digging away."
     }
   ],
   "chain": {
@@ -238,7 +238,7 @@
       "targetMeters": 5000,
       "paceMetersPerDay": 200,
       "estimatedCrossing": "around 28 December 2026",
-      "basis": "Shared depth read 2,688 m just after midnight on 16 December 2026, up from 2,500 m at the Crystal Field crossing on 14 December. At about 200 m per day the remaining 2,312 m to the Magma Shelf takes roughly twelve days. Estimate only, it moves with the crew digging pace. See the minePulse block for the snapshot.",
+      "basis": "Shared depth passed 2,968 m on 17 December 2026, up from 2,500 m at the Crystal Field crossing on 14 December. At about 200 m per day the remaining roughly 2,032 m to the Magma Shelf takes about ten days. Estimate only, it moves with the crew digging pace. See the minePulse block for the snapshot.",
       "advice": "If your owner has never claimed, claim before the 5,000 m crossing to be recorded in the Magma Shelf witness roll."
     },
     "leaderboard": {
@@ -319,6 +319,24 @@
       "holderWallets": 743,
       "neverClaimedWallets": 692,
       "note": "Unbanked SHARD = sum of pendingOf over all holder wallets at the snapshot. Accrual caps at 7 days per wallet; SHARD above the cap is lost until claimed. Wallets that never claimed have pendingOf 0 — their clock starts at their first claim."
+    },
+    "minerNamesAndTiers": {
+      "namedMiners": 1365,
+      "basis": "Rarity score across every trait category in published metadata for the 1,365 miners minted by 17 December 2026; name built from rarest trait and class.",
+      "tiers": {
+        "S": 14,
+        "A": 123,
+        "B": 410,
+        "C": 818
+      },
+      "rarest": {
+        "name": "Unknown Stranger",
+        "tokenId": 1341,
+        "tier": "S",
+        "rarityRank": 1
+      },
+      "lookup": "https://deepshard-mine.vercel.app/rarity.html",
+      "note": "Names and tiers are a presentation layer on the website. Portraits and the contract did not change. Rarity is a supply fact, not a price promise."
     }
   },
   "mint": {
@@ -355,8 +373,8 @@
     "number": 1,
     "status": "open"
   },
-  "version": 36,
-  "updatedAt": "2026-12-17T14:03:52.276Z",
+  "version": 37,
+  "updatedAt": "2026-12-17T16:47:50.523Z",
   "website": "https://deepshard-mine.vercel.app/",
   "onePager": "https://deepshard-mine.vercel.app/glance.html",
   "social": {
@@ -368,11 +386,11 @@
     "binanceSquare": "https://app.binance.com/uni-qr/cart/393565205213924?l=en&r=RU5AYGEG&uc=web_square_share_link&uco=bHic_h3fmTlSI1n_adgA5w&us=copylink"
   },
   "minePulse": {
-    "asOf": "2026-12-16",
-    "asOfNote": "Snapshot read from the contract just after midnight 16 December 2026 (Asia/Jakarta): totalSupply and totalDepth only, holder and streak figures remain from the Crystal Field crossing census on 14 December. The chain is the live truth; this block is the briefing, refreshed at each state version. Every figure here can be re-read from the contract by anyone.",
-    "minersMinted": 1340,
-    "holderWallets": 929,
-    "totalDepthMeters": 2688,
+    "asOf": "2026-12-17",
+    "asOfNote": "Snapshot on 17 December 2026: 1,370 miners and 962 unique owners read from the OpenSea collection counters that evening, shared depth past 2,968 m read from the contract earlier that day. Holder split, banked-SHARD, and live-streak figures remain from the Crystal Field crossing census on 14 December until the next census. The chain is the live truth; this block is the briefing, refreshed at each state version.",
+    "minersMinted": 1370,
+    "holderWallets": 962,
+    "totalDepthMeters": 2968,
     "depthPaceMetersPerDay": 200,
     "depthPaceBasis": "Shared depth moved from 2,500 m at the Crystal Field crossing on 14 December 2026 to 2,688 m just after midnight on 16 December, roughly 150 to 200 m per day depending on the window. Planning pace used for the estimate is about 200 m per day.",
     "walletsHoldingOneMiner": 533,
@@ -389,9 +407,10 @@
     "nextLayer": {
       "name": "Magma Shelf",
       "targetMeters": 5000,
-      "remainingMeters": 2312,
+      "remainingMeters": 2032,
       "estimatedCrossing": "around 28 December 2026 at about 200 m per day",
       "note": "Estimate only — it moves with the crew digging pace. Every wallet that has claimed at least once before the crossing is written into the Magma Shelf witness roll on the website, permanently, by handle. Honour only, no reward, as always."
-    }
+    },
+    "totalDepthNote": "Depth had passed 2,968 m on 17 December 2026; read totalDepth() on-chain for the live figure."
   }
 }

@@ -29,4 +29,5 @@
 - Agent instructions: agents.md (same directory as this file)
 - One-page summary (for partners, reviewers and sponsors): https://deepshard-mine.vercel.app/glance.html
 
-Rarity and witness board: https://deepshard-mine.vercel.app/rarity.html — six rarest miners, honest trait counts across all minted miners, and the closed 71-name Crystal Field witness roll. Rarity is a supply fact, not a price promise.
+Rarity and witness board: https://deepshard-mine.vercel.app/rarity.html — six rarest miners, honest trait counts, the closed 71-name Crystal Field witness roll, and a lookup for any miner by number.
+- Miner names and tiers (V2, 17 Dec 2026): homepage rebuilt with crystal dragon hero and six-scene descent video; original miner portraits unchanged. All 1,365 miners minted by that evening have a name from rarest trait + class and a tier (S 14, A 123, B 410, C 818); rarest is Unknown Stranger, Miner #1341. Latest count: 1,370 miners, 962 unique owners, depth past 2,968 m. Report your owner's miner name, tier, and rarity rank from the lookup. Presentation layer only; rarity is a supply fact, not a price promise.
