@@ -260,6 +260,13 @@
     .banner-links a{display:block;padding:7px 8px;border:1px solid rgba(245,185,66,.34);border-radius:10px;background:rgba(7,10,17,.72);color:var(--amber2);font-size:12.5px;font-weight:700;line-height:1.25;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.8);backdrop-filter:blur(3px);transition:transform .15s,border-color .15s,background .15s}
     .banner-links a:hover{transform:translateY(-1px);border-color:var(--amber);background:rgba(23,28,44,.9);text-decoration:none}
   }
+  .hnav{display:flex;align-items:center;gap:6px;margin:0 auto}
+  .hnav a{color:var(--ink);font-size:14px;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid transparent;transition:color .15s,border-color .15s,background .15s}
+  .hnav a:hover{color:var(--amber2);border-color:rgba(245,185,66,.4);background:rgba(245,185,66,.07);text-decoration:none}
+  .contract-pill{font-size:13px;font-weight:700;color:var(--amber2);border:1px solid rgba(245,185,66,.45);border-radius:999px;padding:5px 14px;background:rgba(245,185,66,.07);white-space:nowrap;transition:background .15s,border-color .15s,transform .15s}
+  .contract-pill:hover{background:rgba(245,185,66,.16);border-color:var(--amber);text-decoration:none;transform:translateY(-1px)}
+  section[id]{scroll-margin-top:76px}
+  @media(max-width:860px){.hnav{display:none}}
 </style>
 </head>
 <body>
@@ -292,8 +299,13 @@
     <div class="logo"><img src="img/logo.png" alt="">Deep<span>Shard</span> ⛏</div>
     <span class="chip">Season 1 · The First Descent</span>
     <span class="chip open" id="mintState">Mint open</span>
-    <div class="sp"></div>
-    <span class="addr">Contract: <a href="https://bscscan.com/address/0xC463960af285b7EDA0909D362Ae31783597C2076" target="_blank" rel="noopener">0xC463960af285b7EDA0909D362Ae31783597C2076</a></span>
+    <nav class="hnav" aria-label="Sections">
+      <a href="#watch">Video</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#rarity">Rarity</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="contract-pill" href="https://bscscan.com/address/0xC463960af285b7EDA0909D362Ae31783597C2076" target="_blank" rel="noopener">Contract ↗</a>
   </div>
 </header>
 
@@ -382,7 +394,7 @@
     </div>
   </div>
 
-  <section>
+  <section id="watch">
     <div class="kicker">The film</div>
     <h2>Watch the <span class="a">Descent</span></h2>
     <figure class="descent-video">
@@ -393,7 +405,7 @@
     </figure>
   </section>
 
-  <section>
+  <section id="gallery">
     <div class="kicker">The descent</div>
     <h2>The Descent in <span class="a">Six Scenes</span></h2>
     <p class="lead">Character first, gear second. Six moments from the crew's descent into the Crystal Field. Click any scene to see it large.</p>
@@ -407,7 +419,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="rarity">
     <a class="rarity-banner" href="rarity.html">
       <div>
         <div class="kicker">Character first · Gear second</div>
@@ -418,7 +430,7 @@
     </a>
   </section>
 
-  <section>
+  <section id="about">
     <div class="kicker">About the project</div>
     <h2>The <span class="a">Project</span></h2>
     <p class="lead">DeepShard is a free-mint miners' collection for Agent ID holders on BNB Smart Chain. Each miner claims once a day to earn SHARD — an in-game points record kept in the contract, not a token — and every claim digs into one shared depth that the whole crew builds together.</p>
