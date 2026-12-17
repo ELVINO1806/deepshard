@@ -209,6 +209,17 @@
     .slideshow img.slide{transition:none}
   }
   @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:32px}.slideshow a.stage{aspect-ratio:3/2}}
+  .scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:18px}
+  .scene{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card,#111827);transition:transform .2s,border-color .2s}
+  .scene:hover{transform:translateY(-3px);border-color:var(--amber)}
+  .scene img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:zoom-in}
+  .scene figcaption{padding:10px 14px;font-size:14px;color:var(--ink)}
+  .scene figcaption b{color:var(--amber)}
+  #sceneLightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:999;padding:20px}
+  #sceneLightbox.open{display:flex}
+  #sceneLightbox img{max-width:min(1100px,94vw);max-height:82vh;border-radius:12px;border:1px solid var(--amber)}
+  #sceneLightbox .cap{color:var(--ink);margin-top:12px;font-size:16px}
+  #sceneLightbox .x{position:absolute;top:16px;right:22px;background:none;border:none;color:#fff;font-size:34px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -311,6 +322,18 @@
     </div>
     <div class="status-line" id="txStatus"></div>
   </div>
+
+  <section>
+    <div class="kicker">The descent</div>
+    <h2>The Descent in <span class="a">Four Scenes</span></h2>
+    <p class="lead">Character first, gear second. Four moments from the crew's descent into the Crystal Field. Click any scene to see it large.</p>
+    <div class="scenes">
+      <figure class="scene"><img src="https://elvino1806.github.io/deepshard/images/scene1.webp" alt="Entering the Crystal Cavern" loading="lazy" decoding="async" data-cap="Scene 1 — Entering the Crystal Cavern"><figcaption><b>Scene 1</b> · Entering the Crystal Cavern</figcaption></figure>
+      <figure class="scene"><img src="https://elvino1806.github.io/deepshard/images/scene2.webp" alt="Striking the Crystal Wall" loading="lazy" decoding="async" data-cap="Scene 2 — Striking the Crystal Wall"><figcaption><b>Scene 2</b> · Striking the Crystal Wall</figcaption></figure>
+      <figure class="scene"><img src="https://elvino1806.github.io/deepshard/images/scene3.webp" alt="The Rainbow Crystal" loading="lazy" decoding="async" data-cap="Scene 3 — The Rainbow Crystal"><figcaption><b>Scene 3</b> · The Rainbow Crystal</figcaption></figure>
+      <figure class="scene"><img src="https://elvino1806.github.io/deepshard/images/scene4.webp" alt="Before the Crystal Gate" loading="lazy" decoding="async" data-cap="Scene 4 — Before the Crystal Gate"><figcaption><b>Scene 4</b> · Before the Crystal Gate</figcaption></figure>
+    </div>
+  </section>
 
   <section>
     <div class="kicker">About the project</div>
@@ -1119,6 +1142,18 @@ import * as THREE from './js/three.module.js';
     if (running) frame(t || 0);
     requestAnimationFrame(loop);
   })(0);
+})();
+</script>
+<div id="sceneLightbox" role="dialog" aria-label="Scene large view"><button class="x" aria-label="Close">&times;</button><img alt=""><div class="cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('sceneLightbox'),img=lb.querySelector('img'),cap=lb.querySelector('.cap');
+  function close(){lb.classList.remove('open');document.body.style.overflow='';}
+  document.querySelectorAll('.scene img').forEach(function(el){
+    el.addEventListener('click',function(){img.src=el.src;img.alt=el.alt;cap.textContent=el.dataset.cap||el.alt;lb.classList.add('open');document.body.style.overflow='hidden';});
+  });
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('x'))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 </script>
 </body>
