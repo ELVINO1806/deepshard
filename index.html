@@ -209,6 +209,9 @@
     .slideshow img.slide{transition:none}
   }
   @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:32px}.slideshow a.stage{aspect-ratio:3/2}}
+  .descent-video{margin:18px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card,#111827)}
+  .descent-video video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+  .descent-video figcaption{padding:10px 14px;font-size:14px;color:var(--mut)}
   .scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:18px}
   .scene{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card,#111827);transition:transform .2s,border-color .2s}
   .scene:hover{transform:translateY(-3px);border-color:var(--amber)}
@@ -322,6 +325,17 @@
     </div>
     <div class="status-line" id="txStatus"></div>
   </div>
+
+  <section>
+    <div class="kicker">The film</div>
+    <h2>Watch the <span class="a">Descent</span></h2>
+    <figure class="descent-video">
+      <video controls preload="metadata" poster="https://elvino1806.github.io/deepshard/images/scene1.webp">
+        <source src="descent.mp4" type="video/mp4">
+      </video>
+      <figcaption>Six scenes, one descent. 24 seconds in the Crystal Field.</figcaption>
+    </figure>
+  </section>
 
   <section>
     <div class="kicker">The descent</div>
