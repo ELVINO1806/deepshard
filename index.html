@@ -308,6 +308,7 @@
       <div class="ym-title" id="ymTitle">⛏ Your mine</div>
       <div class="ym-stats" id="ymStats"></div>
       <p class="ym-msg" id="ymMsg"></p>
+      <p class="ym-msg" id="ymQuest" style="display:none"></p>
     </div>
     <div class="status-line" id="txStatus"></div>
   </div>
@@ -840,6 +841,21 @@ const txStatus = document.getElementById("txStatus");
 const myStatus = document.getElementById("myStatus");
 function setStatus(t){ txStatus.textContent = t; }
 
+async function agentQuestPassport(wallet) {
+  if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) return null;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 4000);
+  try {
+    const res = await fetch("https://agentquest.pages.dev/discover.json", { signal: ctrl.signal });
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!Array.isArray(data.entries)) return null;
+    const me = data.entries.find(e => e.address.toLowerCase() === wallet.toLowerCase());
+    return me ? { score: me.reputation, badges: me.badges, streak: me.streak,
+      passport: "https://agentquest.pages.dev/profile.html?wallet=" + wallet + "&utm_source=deepshard&utm_medium=your-mine" } : null;
+  } catch { return null; } finally { clearTimeout(timer); }
+}
+
 async function refreshMine(){
   if (!account) return;
   try {
@@ -877,6 +893,13 @@ async function refreshMine(){
     else msg = "You are a " + LC2.name + " Witness ✓ — your handle is written in the " + LC2.meters.toLocaleString() + " m roll forever." +
       (pd > 0 ? " Bank the waiting SHARD on your next claim." : " Keep the streak alive: claim again once the 20 h cooldown passes.");
     document.getElementById("ymMsg").textContent = msg;
+    agentQuestPassport(account).then(q => {
+      const el = document.getElementById("ymQuest");
+      if (!q) { el.style.display = "none"; return; }
+      el.innerHTML = "AgentQuest Reputation Score: " + q.score +
+        ' · <a href="' + q.passport + '" target="_blank" rel="noopener">View Passport</a>';
+      el.style.display = "block";
+    });
   } catch(e) { /* reads will retry on next action */ }
 }
 
