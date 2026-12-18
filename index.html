@@ -281,6 +281,35 @@
   .contract-pill:hover{background:rgba(245,185,66,.16);border-color:var(--amber);text-decoration:none;transform:translateY(-1px)}
   section[id]{scroll-margin-top:76px}
   @media(max-width:860px){.hnav{display:none}}
+
+  /* --- mine music player --- */
+  .music-player{position:fixed;right:16px;bottom:16px;z-index:30;width:300px;max-width:calc(100vw - 32px);background:rgba(16,20,31,.92);border:1px solid #4a3a14;border-radius:16px;padding:12px 14px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 30px rgba(57,208,196,.10);backdrop-filter:blur(8px)}
+  @media(min-width:1180px){.music-player{right:118px}}
+  .mp-head{display:flex;align-items:center;gap:8px}
+  .mp-head .mp-note{color:var(--teal);font-size:16px;line-height:1}
+  .mp-head b{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber2)}
+  .mp-min{margin-left:auto;background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;width:26px;height:26px;cursor:pointer;font-size:15px;line-height:1}
+  .mp-min:hover{color:var(--amber2);border-color:var(--amber)}
+  .mp-body{margin-top:10px}
+  .music-player.min .mp-body{display:none}
+  .mp-title{font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mp-sub{font-size:12px;color:var(--mut)}
+  .mp-progress{height:8px;background:#0a0d13;border:1px solid var(--line);border-radius:999px;margin:10px 0 4px;cursor:pointer;overflow:hidden}
+  .mp-progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--amber));border-radius:999px}
+  .mp-times{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);font-family:ui-monospace,Menlo,monospace}
+  .mp-controls{display:flex;align-items:center;gap:10px;margin-top:8px}
+  .mp-play{width:48px;height:48px;flex:none;border:none;border-radius:50%;background:linear-gradient(180deg,var(--amber2),var(--amber));color:#191203;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(245,185,66,.35);transition:transform .15s}
+  .mp-play:hover{transform:scale(1.06)}
+  .mp-play svg{width:20px;height:20px;fill:currentColor}
+  .mp-btn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:13px;font-weight:600}
+  .mp-btn:hover{border-color:var(--amber);color:var(--amber2)}
+  .mp-btn[aria-pressed="true"]{background:rgba(57,208,196,.15);border-color:var(--teal);color:var(--teal)}
+  .mp-tracks{display:flex;gap:8px;margin-top:10px}
+  .mp-track{flex:1;background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:8px 6px;cursor:pointer;font-size:12.5px;font-weight:700;text-align:center}
+  .mp-track:hover{color:var(--amber2);border-color:var(--amber)}
+  .mp-track.active{background:rgba(245,185,66,.14);border-color:var(--amber);color:var(--amber2)}
+  .mp-vol{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--mut)}
+  .mp-vol input[type=range]{flex:1;accent-color:var(--amber);cursor:pointer}
 </style>
 </head>
 <body>
@@ -1188,6 +1217,105 @@ fetch("state.json").then(r => r.json()).then(s => {
   });
   lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('x'))close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+
+<div class="music-player" id="musicPlayer" aria-label="DeepShard mine music player">
+  <div class="mp-head"><span class="mp-note">&#9835;</span><b>Mine Music</b>
+    <button class="mp-min" id="mpMin" aria-label="Minimize music player" title="Minimize">&minus;</button></div>
+  <div class="mp-body">
+    <div class="mp-title" id="mpTitle">Crystal Cavern</div>
+    <div class="mp-sub">DeepShard soundtrack &middot; press play, no autoplay</div>
+    <div class="mp-progress" id="mpProgress" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mpBar"></i></div>
+    <div class="mp-times"><span id="mpCur">0:00</span><span id="mpDur">--:--</span></div>
+    <div class="mp-controls">
+      <button class="mp-play" id="mpPlay" aria-label="Play music">
+        <svg id="mpIconPlay" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="mpIconPause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+      <button class="mp-btn" id="mpNext" aria-label="Next track">Next &#9654;&#9654;</button>
+      <button class="mp-btn" id="mpLoop" aria-pressed="false" aria-label="Loop current track">Loop</button>
+    </div>
+    <div class="mp-tracks" role="group" aria-label="Choose track">
+      <button class="mp-track active" data-track="0">Crystal Cavern</button>
+      <button class="mp-track" data-track="1">Iron Core</button>
+    </div>
+    <div class="mp-vol"><span aria-hidden="true">&#128266;</span>
+      <input type="range" id="mpVol" min="0" max="100" value="80" aria-label="Volume">
+    </div>
+  </div>
+  <audio id="mpAudio" preload="none" src="music/crystal-cavern-deepshard.mp3"></audio>
+</div>
+<script>
+(function(){
+  var tracks=[
+    {title:"Crystal Cavern",src:"music/crystal-cavern-deepshard.mp3"},
+    {title:"Iron Core",src:"music/iron-core-deepshard.mp3"}
+  ];
+  var i=0,loop=false;
+  var audio=document.getElementById('mpAudio'),
+      playBtn=document.getElementById('mpPlay'),
+      iconPlay=document.getElementById('mpIconPlay'),
+      iconPause=document.getElementById('mpIconPause'),
+      title=document.getElementById('mpTitle'),
+      bar=document.getElementById('mpBar'),
+      prog=document.getElementById('mpProgress'),
+      cur=document.getElementById('mpCur'),
+      dur=document.getElementById('mpDur'),
+      vol=document.getElementById('mpVol'),
+      loopBtn=document.getElementById('mpLoop'),
+      trackBtns=document.querySelectorAll('.mp-track');
+  audio.volume=vol.value/100;
+  function fmt(t){if(!isFinite(t))return"--:--";t=Math.floor(t);return Math.floor(t/60)+":"+("0"+(t%60)).slice(-2);}
+  function setIcon(playing){
+    iconPlay.style.display=playing?"none":"";
+    iconPause.style.display=playing?"":"none";
+    playBtn.setAttribute('aria-label',playing?"Pause music":"Play music");
+  }
+  function load(n,autoplay){
+    i=(n+tracks.length)%tracks.length;
+    audio.src=tracks[i].src;
+    title.textContent=tracks[i].title;
+    trackBtns.forEach(function(b,k){b.classList.toggle('active',k===i);});
+    bar.style.width="0%";cur.textContent="0:00";dur.textContent="--:--";
+    if(autoplay){audio.play().catch(function(){});}
+  }
+  playBtn.addEventListener('click',function(){
+    if(audio.paused){audio.play().catch(function(){});}else{audio.pause();}
+  });
+  audio.addEventListener('play',function(){setIcon(true);});
+  audio.addEventListener('pause',function(){setIcon(false);});
+  audio.addEventListener('ended',function(){
+    if(loop){audio.currentTime=0;audio.play().catch(function(){});}
+    else{load(i+1,true);}
+  });
+  audio.addEventListener('loadedmetadata',function(){dur.textContent=fmt(audio.duration);});
+  audio.addEventListener('timeupdate',function(){
+    cur.textContent=fmt(audio.currentTime);
+    if(audio.duration){var pct=audio.currentTime/audio.duration*100;bar.style.width=pct+"%";prog.setAttribute('aria-valuenow',Math.round(pct));}
+  });
+  prog.addEventListener('click',function(e){
+    if(!audio.duration)return;
+    var r=prog.getBoundingClientRect();
+    audio.currentTime=Math.min(Math.max((e.clientX-r.left)/r.width,0),1)*audio.duration;
+  });
+  document.getElementById('mpNext').addEventListener('click',function(){load(i+1,!audio.paused);});
+  loopBtn.addEventListener('click',function(){
+    loop=!loop;loopBtn.setAttribute('aria-pressed',loop?"true":"false");
+  });
+  trackBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var n=parseInt(b.dataset.track,10);
+      if(n!==i){load(n,true);}else if(audio.paused){audio.play().catch(function(){});}
+    });
+  });
+  vol.addEventListener('input',function(){audio.volume=vol.value/100;});
+  var player=document.getElementById('musicPlayer'),minBtn=document.getElementById('mpMin');
+  minBtn.addEventListener('click',function(){
+    var min=player.classList.toggle('min');
+    minBtn.innerHTML=min?"+":"&minus;";
+    minBtn.setAttribute('aria-label',min?"Expand music player":"Minimize music player");
+  });
 })();
 </script>
 </body>
