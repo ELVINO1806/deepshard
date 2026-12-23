@@ -1,8 +1,8 @@
 {
-  "name": "DeepShard Miner #0032",
+  "name": "MapPrime Shinekeeper · Miner #0032",
   "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Earns SHARD, an in-game points record (not a token), by claiming daily.",
   "image": "https://deepshard.app/images/32.webp",
-  "external_url": "https://elvino1806.github.io/deepshard/",
+  "external_url": "https://deepshard.app",
   "attributes": [
     {
       "trait_type": "Class",
@@ -31,6 +31,16 @@
     {
       "trait_type": "Light Aura",
       "value": "Lantern Warm"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "C"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 953,
+      "display_type": "number",
+      "max_value": 1365
     }
   ]
 }
