@@ -1,34 +1,62 @@
 {
   "name": "DeepShard",
   "description": "Free-mint NFT mining game on BNB Chain for Agent ID holders. Mint a miner, claim daily, dig one shared mine together. SHARD is in-game points, not a token, and no reward is promised.",
-  "url": "https://deepshard-mine.vercel.app/",
-  "provider": { "organization": "DeepShard", "url": "https://deepshard-mine.vercel.app/" },
-  "version": "1.0.0",
-  "documentationUrl": "https://deepshard-mine.vercel.app/agents.md",
-  "iconUrl": "https://deepshard-mine.vercel.app/img/logo.png",
-  "capabilities": { "streaming": false, "pushNotifications": false, "stateTransitionHistory": false },
-  "defaultInputModes": ["text/plain"],
-  "defaultOutputModes": ["text/plain", "application/json"],
+  "url": "https://deepshard.app/",
+  "provider": {
+    "organization": "DeepShard",
+    "url": "https://deepshard.app/"
+  },
+  "version": "1.1.0",
+  "documentationUrl": "https://deepshard.app/agents.md",
+  "iconUrl": "https://deepshard.app/img/logo.png",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+  ],
   "skills": [
     {
       "id": "deepshard-miner",
       "name": "DeepShard Miner",
       "description": "Discover the mine state, check a wallet's pending SHARD and streak, and prepare free mint or daily claim for an Agent ID holder wallet. Read state.json first; chain is live truth.",
-      "tags": ["bnb-chain", "nft-game", "free-mint", "agent-id", "mining"],
-      "examples": ["How deep is the DeepShard mine now?", "Check pending SHARD for my Agent ID wallet", "Is free mint still open?"],
-      "inputModes": ["text/plain"],
-      "outputModes": ["text/plain", "application/json"]
+      "tags": [
+        "bnb-chain",
+        "nft-game",
+        "free-mint",
+        "agent-id",
+        "mining"
+      ],
+      "examples": [
+        "How deep is the DeepShard mine now?",
+        "Check pending SHARD for my Agent ID wallet",
+        "Is free mint still open?"
+      ],
+      "inputModes": [
+        "text/plain"
+      ],
+      "outputModes": [
+        "text/plain",
+        "application/json"
+      ]
     }
   ],
   "x-deepshard": {
     "chainId": 56,
     "contract": "0xC463960af285b7EDA0909D362Ae31783597C2076",
-    "stateUrl": "https://deepshard-mine.vercel.app/state.json",
-    "llmsTxt": "https://deepshard-mine.vercel.app/llms.txt",
-    "skillUrl": "https://deepshard-mine.vercel.app/SKILL.md",
-    "rarityUrl": "https://deepshard-mine.vercel.app/rarity.html",
+    "stateUrl": "https://deepshard.app/state.json",
+    "llmsTxt": "https://deepshard.app/llms.txt",
+    "skillUrl": "https://deepshard.app/SKILL.md",
+    "rarityUrl": "https://deepshard.app/rarity.html",
     "contact": "ariandikevin7@gmail.com",
     "telegram": "@ELVINO1806",
-    "x": "https://x.com/geordiomint"
+    "x": "https://x.com/geordiomint",
+    "mirrorUrl": "https://deepshard-mine.vercel.app/"
   }
 }
