@@ -1,0 +1,1 @@
+{"rewrites":[{"source":"/images/:file*","destination":"https://elvino1806.github.io/deepshard/images/:file*"}],"headers":[{"source":"/metadata/:id","headers":[{"key":"Content-Type","value":"application/json"},{"key":"Access-Control-Allow-Origin","value":"*"}]}]}
