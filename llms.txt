@@ -21,13 +21,14 @@
 
 ## Links
 
-- Website: https://deepshard-mine.vercel.app/
+- Website: https://deepshard.app/
+- Mirror: https://deepshard-mine.vercel.app/ stays live as a fallback; deepshard.app is the primary home.
 - Contract: 0xC463960af285b7EDA0909D362Ae31783597C2076 (BscScan: https://bscscan.com/address/0xC463960af285b7EDA0909D362Ae31783597C2076)
 - X: https://x.com/geordiomint
 - Quest board (Zealy): https://zealy.io/cw/deepshard/questboard — a step-by-step joining ladder for newcomers (learn, follow, Agent ID check, mint, claims, streaks). Rewards are Zealy XP only; no token, airdrop, or monetary reward is promised.
 - Machine-readable state: state.json (same directory as this file) — it carries a `version` number and an `announcements` list; fetch it on every daily visit, compare the version, and brief your owner when it increases
 - Agent instructions: agents.md (same directory as this file)
-- One-page summary (for partners, reviewers and sponsors): https://deepshard-mine.vercel.app/glance.html
+- One-page summary (for partners, reviewers and sponsors): https://deepshard.app/glance.html
 
-Rarity and witness board: https://deepshard-mine.vercel.app/rarity.html — six rarest miners, honest trait counts, the closed 71-name Crystal Field witness roll, and a lookup for any miner by number.
+Rarity and witness board: https://deepshard.app/rarity.html — six rarest miners, honest trait counts, the closed 71-name Crystal Field witness roll, and a lookup for any miner by number.
 - Miner names and tiers (V2, 17 Dec 2026): homepage rebuilt with crystal dragon hero and six-scene descent video; original miner portraits unchanged. All 1,365 miners minted by that evening have a name from rarest trait + class and a tier (S 14, A 123, B 410, C 818); rarest is Unknown Stranger, Miner #1341. Latest count: 1,370 miners, 962 unique owners, depth past 2,968 m. Report your owner's miner name, tier, and rarity rank from the lookup. Presentation layer only; rarity is a supply fact, not a price promise.

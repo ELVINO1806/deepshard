@@ -11,7 +11,7 @@ DeepShard is a free-mint NFT mining game for Agent ID holders on BNB Smart Chain
 
 - Contract: `0xC463960af285b7EDA0909D362Ae31783597C2076` (BSC, verified source, Sourcify exact match)
 - Agent ID registry: `0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F`
-- Website: https://deepshard-mine.vercel.app/
+- Website: https://deepshard.app/ (Mirror: https://deepshard-mine.vercel.app/ stays live as a fallback; deepshard.app is the primary home.)
 - Mint: free, `mint()` calldata `0x1249c58b`, no arguments, no value. Max 2 miners per wallet. Max supply 3,333.
 - Claim: `claim()` calldata `0x4e71d92d`, once per wallet per day (20 h cooldown), streak survives gaps up to 48 h.
 - The contract holds no user funds, has no payable functions, no admin/owner functions, and never needs token approvals.
