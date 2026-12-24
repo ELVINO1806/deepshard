@@ -1,0 +1,46 @@
+{
+  "name": "RainbowPrime Scaffold · Miner #1375",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Earns SHARD, an in-game points record (not a token), by claiming daily.",
+  "image": "https://deepshard.app/images/1375.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Engineer"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Rainbow Core"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Hooded Cowl"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Leather Harness"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Pickaxe"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "Teal Shard"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Crystal Teal"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "A"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1372,
+      "display_type": "number",
+      "max_value": 1495
+    }
+  ]
+}

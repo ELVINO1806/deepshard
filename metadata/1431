@@ -1,0 +1,46 @@
+{
+  "name": "MagmaMinor Surveyor · Miner #1431",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Earns SHARD, an in-game points record (not a token), by claiming daily.",
+  "image": "https://deepshard.app/images/1431.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Cartographer"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Magma Shelf"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Bandana"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Canvas Workwear"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Map Scroll & Compass"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "Teal Shard"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Prism Glow"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "B"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1378,
+      "display_type": "number",
+      "max_value": 1495
+    }
+  ]
+}

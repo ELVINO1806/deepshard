@@ -1,0 +1,46 @@
+{
+  "name": "FounderPrime Mechanic · Miner #1411",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Earns SHARD, an in-game points record (not a token), by claiming daily.",
+  "image": "https://deepshard.app/images/1411.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Engineer"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Clay Belt"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Goggle Helm"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Founder's Ember Gear"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Map Scroll & Compass"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "Amber Shard"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Firefly Gold"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "B"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1380,
+      "display_type": "number",
+      "max_value": 1495
+    }
+  ]
+}

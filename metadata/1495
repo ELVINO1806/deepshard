@@ -1,0 +1,46 @@
+{
+  "name": "RainbowPrime Lampbearer · Miner #1495",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Earns SHARD, an in-game points record (not a token), by claiming daily.",
+  "image": "https://deepshard.app/images/1495.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Lantern Keeper"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Topsoil"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Bandana"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Canvas Workwear"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Map Scroll & Compass"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "Rainbow Shard"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Lantern Warm"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "A"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1375,
+      "display_type": "number",
+      "max_value": 1495
+    }
+  ]
+}

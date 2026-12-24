@@ -1,0 +1,46 @@
+{
+  "name": "Founder Rigger · Miner #1406",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Earns SHARD, an in-game points record (not a token), by claiming daily.",
+  "image": "https://deepshard.app/images/1406.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Engineer"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Topsoil"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Crystal Crown Helm"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Founder's Ember Gear"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Pickaxe"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "Teal Shard"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Ember Orange"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "A"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1374,
+      "display_type": "number",
+      "max_value": 1495
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "CrystalweaveMinor Nightguide · Miner #1416",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Earns SHARD, an in-game points record (not a token), by claiming daily.",
+  "image": "https://deepshard.app/images/1416.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Lantern Keeper"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Old Tunnels"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Goggle Helm"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Crystalweave Coat"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Drill Gauntlets"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "Twin Shards"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Lantern Warm"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "B"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1402,
+      "display_type": "number",
+      "max_value": 1495
+    }
+  ]
+}
