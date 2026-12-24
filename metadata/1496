@@ -1,0 +1,46 @@
+{
+  "name": "TwinMinor Lampbearer \u00b7 Miner #1496",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Earns SHARD, an in-game points record (not a token), by claiming daily.",
+  "image": "https://deepshard.app/images/1496.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Lantern Keeper"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Topsoil"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Bandana"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Canvas Workwear"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Wrench"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "Twin Shards"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Lantern Warm"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "C"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1496,
+      "display_type": "number",
+      "max_value": 1498
+    }
+  ]
+}
