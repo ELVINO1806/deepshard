@@ -383,25 +383,26 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b id="stSupply">1,365</b><small>Miners minted / 3,333</small></div>
-      <div class="stat"><b id="stMiners">947</b><small>Miner wallets</small></div>
-      <div class="stat"><b id="stDepth">2,968</b><small>Metres dug · Crystal Field</small></div>
+      <div class="stat"><b id="stSupply">1,531</b><small>Miners minted / 3,333</small></div>
+      <div class="stat"><b id="stMiners">1,070</b><small>Miner wallets</small></div>
+      <div class="stat"><b id="stDepth">4,168</b><small>Metres dug · Crystal Field</small></div>
       <div class="stat"><b id="stClassDay">…</b><small>Class of the day (2× depth)</small></div>
     </div>
+    <p id="statsAsOf" style="text-align:center;opacity:.75;font-size:.85em;margin:.35em 0 0">Counters as of 25 December 2026, 15:57 WIB · refreshed live from chain on load</p>
 
     <div class="ticker"><span class="ticklabel">⛏ Live from the mine</span><span id="tickerText">Reading the latest expeditions…</span></div>
 
     <div class="finaldescent">
-      <div class="fd-head">⛏ Crystal Field countdown — the third layer is close</div>
-      <p>The crew is digging toward the <b>Crystal Field at 2,500 m</b>, the third layer of the mine. <span id="cfLine">Reading the depth from chain…</span> One claim before the crossing puts your handle on the Crystal Field witness roll, permanently.</p>
+      <div class="fd-head">⛏ Crystal Field crossed — next stop, the Magma Shelf</div>
+      <p>The crew crossed the <b>Crystal Field at 2,500 m</b> and is digging toward the <b>Magma Shelf at 5,000 m</b>. <span id="cfLine">Reading the depth from chain…</span> One claim before that crossing puts your handle on the Magma Shelf witness roll, permanently.</p>
       <p id="unbankedLine">💤 Counting the SHARD still sleeping in miners' wallets…</p>
       <p>New here? The <a href="https://zealy.io/cw/deepshard/questboard" target="_blank" rel="noopener" style="color:#2dd4bf;font-weight:700">Zealy quest board</a> walks you in step by step — learn, follow, show your Agent ID, mint, claim, and hold a streak. XP only; nothing is promised.</p>
       <p>Prefer reading first? <a href="https://app.binance.com/uni-qr/cart/393565205213924?l=en&r=RU5AYGEG&uc=web_square_share_link&uco=bHic_h3fmTlSI1n_adgA5w&us=copylink" target="_blank" rel="noopener" style="color:#2dd4bf;font-weight:700">From Holding an Agent ID to Holding a Pickaxe</a> is the full how-to-play guide on Binance Square, written by the builder.</p>
-      <div class="fd-chips"><span>Free mint — price reads 0 on-chain</span><span>Agent ID holders only</span><span>One claim a day · +4 m for the whole crew</span><span>No token · No promises</span></div>
+      <div class="fd-chips"><span>Free mint — price reads 0 on-chain</span><span>Agent ID holders only</span><span>One claim a day · +4 m for the whole crew</span></div>
     </div>
 
     <div class="depthbox">
-      <div class="row"><span>Collective Depth Meter</span><b><span id="depthNow">2,968</span> / 10,000 m</b></div>
+      <div class="row"><span>Collective Depth Meter</span><b><span id="depthNow">4,168</span> / 10,000 m</b></div>
       <div class="bar"><i id="depthBar"></i></div>
       <div class="miles"><span data-m="100">100 m · Topsoil</span><span data-m="500">500 m · Clay Belt</span><span data-m="1000">1,000 m · Old Tunnels</span><span data-m="2500">2,500 m · Crystal Field</span><span data-m="5000">5,000 m · Magma Shelf</span><span data-m="10000">10,000 m · Rainbow Core</span></div>
       <div class="nextlayer" id="nextLayer"></div>
@@ -467,7 +468,7 @@
       <div>
         <div class="kicker">Character first · Gear second</div>
         <h2>Rarity and <span class="a">Witness Board</span></h2>
-        <p>The six rarest miners in the mine, every trait counted honestly across all 1,365 miners, and the closed roll of the 71 Crystal Field witnesses. Rarity is a supply fact, not a price promise.</p>
+        <p>The six rarest miners in the mine, every trait counted honestly across all <span id="raritySupply">1,531</span> miners, and the closed roll of the 71 Crystal Field witnesses. Rarity is a supply fact, not a price promise.</p>
       </div>
       <span class="go">Open the board ↗</span>
     </a>
@@ -678,10 +679,10 @@ function encAddr(a){ return "000000000000000000000000" + a.replace("0x","").toLo
 function encUint(n){ return n.toString(16).padStart(64, "0"); }
 async function batchCall(list){
   // list: [{to, data}] -> hex results in the same order, via JSON-RPC batch
-  // requests (chunks of 50). Falls back to individual calls per chunk when
+  // requests (chunks of 20; 50 triggers public-RPC batch rate limits). Falls back to individual calls per chunk when
   // every endpoint refuses the batch.
   const out = new Array(list.length);
-  const CH = 50;
+  const CH = 20;
   for (let i = 0; i < list.length; i += CH) {
     const slice = list.slice(i, i + CH);
     let done = false;
@@ -813,6 +814,8 @@ async function loadChain(){
     ]);
     const supply = u256(sup), depth = u256(dep);
     document.getElementById("stSupply").textContent = supply.toLocaleString();
+    const rs = document.getElementById("raritySupply"); if (rs) rs.textContent = supply.toLocaleString();
+    const sa = document.getElementById("statsAsOf"); if (sa) sa.textContent = "Counters read live from chain just now · " + new Date().toLocaleString("en-GB", {day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
     document.getElementById("stDepth").textContent = depth.toLocaleString();
     document.getElementById("depthNow").textContent = depth.toLocaleString();
     const cf = document.getElementById("cfLine");
@@ -858,7 +861,7 @@ async function loadChain(){
       if (!holders.has(w)) holders.set(w, []);
       holders.get(w).push(i + 1);
     });
-    document.getElementById("stMiners").textContent = holders.size;
+    document.getElementById("stMiners").textContent = holders.size.toLocaleString();
     // Crew table
     const rows = [];
     const infoByWallet = new Map();
