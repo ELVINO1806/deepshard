@@ -82,6 +82,25 @@
   .up:disabled{opacity:.38;cursor:default}
   .foot{font-size:12px;color:#7fa8a1;margin-top:16px;line-height:1.5}
   .foot a{color:#2de2cc}
+  .menuBtns{display:flex;flex-direction:column;gap:11px;width:min(340px,88%);margin-top:18px}
+  .menuBtn{border:1.5px solid rgba(45,226,204,.55);background:linear-gradient(180deg,rgba(14,42,54,.94),rgba(6,20,29,.96));color:#eafffb;border-radius:16px;padding:15px 18px;font-size:18px;font-weight:900;letter-spacing:1.5px;cursor:pointer;box-shadow:0 0 16px rgba(45,226,204,.18),inset 0 0 14px rgba(45,226,204,.12)}
+  .menuBtn:active{transform:scale(.97)}
+  .menuBtn.primary{background:linear-gradient(180deg,#ffb02e,#ff7a18);border-color:#ffb02e;color:#2a1403;font-size:21px;padding:17px 18px;box-shadow:0 6px 26px rgba(255,140,30,.45)}
+  .menuStats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+  .menuStats span{background:rgba(10,28,38,.9);border:1px solid rgba(120,200,190,.28);border-radius:999px;padding:5px 12px;font-size:12.5px;color:#b9dcd5}
+  .menuStats b{color:#fff}
+  .board{width:min(380px,92%);display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
+  .board div{display:flex;justify-content:space-between;gap:14px;background:rgba(10,28,38,.9);border:1px solid rgba(120,200,190,.25);border-radius:12px;padding:11px 14px;color:#b9dcd5;font-size:14px;text-align:left}
+  .board b{color:#fff;white-space:nowrap}
+  .helpList{width:min(390px,92%);text-align:left;color:#b9dcd5;line-height:1.5;font-size:14.5px;margin:12px 0 2px;padding-left:20px}
+  .helpList li{margin:7px 0}
+  .helpList b{color:#fff}
+  .shopHead{width:min(400px,94%);text-align:left;margin:16px 0 4px;font-size:13px;font-weight:900;letter-spacing:2px;color:#5ff2dd}
+  .shopHead small{display:block;letter-spacing:.4px;font-weight:600;color:#8fb8b2;margin-top:2px;font-size:12px}
+  .bnbRow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px;width:min(400px,94%)}
+  .bnbItem{flex:1 1 150px;background:rgba(20,16,6,.92);border:1.5px dashed rgba(255,176,46,.55);color:#ffe2b0;border-radius:14px;padding:11px 12px;font-size:13px;text-align:left;opacity:.92}
+  .bnbItem b{display:block;font-size:14px;color:#fff;margin-bottom:2px}
+  .bnbItem .soon{display:inline-block;margin-top:7px;border:1px solid rgba(255,176,46,.7);color:#ffb02e;border-radius:999px;padding:1px 9px;font-size:10.5px;font-weight:800;letter-spacing:1.4px}
   #muteBtn{position:absolute;top:6px;left:8px;z-index:6;background:rgba(8,26,36,.7);border:1px solid rgba(120,200,190,.4);color:#c9fff5;border-radius:999px;width:34px;height:34px;font-size:15px;cursor:pointer}
 </style>
 </head>
@@ -119,7 +138,61 @@
       </div>
     </div>
 
-    <div class="overlay" id="startScreen">
+    <div class="overlay" id="mainMenu">
+      <span class="tag">PROTOTYPE · SEASON 1</span>
+      <h1>DEEP<b>SHARD</b></h1>
+      <p>Active Dive — one shared mine, dug to <b style="color:#fff">4,168 m</b> by <b style="color:#fff">1,531 miners</b>.</p>
+      <div class="menuBtns">
+        <button class="menuBtn primary" id="btnMenuPlay">⛏ PLAY</button>
+        <button class="menuBtn" id="btnMenuShop">🛒 SHOP</button>
+        <button class="menuBtn" id="btnMenuBoard">🏆 LEADERBOARD</button>
+        <button class="menuBtn" id="btnMenuHelp">❓ HELP</button>
+      </div>
+      <div class="menuStats" id="menuStats"></div>
+      <p class="foot"><a href="/">deepshard.app</a> · free mint for Agent ID holders</p>
+    </div>
+
+    <div class="overlay hidden" id="shopScreen">
+      <span class="tag">MARKET · SHOP</span>
+      <h1>SHOP</h1>
+      <div class="shopHead">💎 ORE GEAR<small>Spend ore you mined — upgrades stay yours every dive. <b style="color:#ffb02e" id="shopOre"></b></small></div>
+      <div id="shopRow" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px"></div>
+      <div class="shopHead">🟡 BNB MARKET<small>Premium gear paid in BNB on BNB Smart Chain. Not open yet — no payment is taken now.</small></div>
+      <div class="bnbRow">
+        <div class="bnbItem"><b>⛏ Golden Drill</b>Faster digging, golden trail.<br><span class="soon">COMING SOON</span></div>
+        <div class="bnbItem"><b>🏮 Eternal Lantern</b>Longer dives, brighter glow.<br><span class="soon">COMING SOON</span></div>
+        <div class="bnbItem"><b>💎 Crystal Cargo</b>Carry more crystal per dive.<br><span class="soon">COMING SOON</span></div>
+        <div class="bnbItem"><b>🎟 Season 2 Pass</b>Waitlist priority for the next mint.<br><span class="soon">COMING SOON</span></div>
+      </div>
+      <p class="foot">Prices in BNB will be shown here before anything can be bought. Nothing is for sale yet.</p>
+      <button class="ghostBtn" data-back>← Main menu</button>
+    </div>
+
+    <div class="overlay hidden" id="boardScreen">
+      <span class="tag">YOUR RECORDS</span>
+      <h1>LEADER<b>BOARD</b></h1>
+      <div class="board" id="boardRows"></div>
+      <p class="foot">Personal records on this device. The shared crew board arrives with the Season 2 waitlist.</p>
+      <button class="ghostBtn" data-back>← Main menu</button>
+    </div>
+
+    <div class="overlay hidden" id="helpScreen">
+      <span class="tag">HOW TO PLAY</span>
+      <h1>HELP</h1>
+      <ul class="helpList">
+        <li><b>Goal:</b> dig crystal, fill your cargo, ride the lift home before the lantern dies.</li>
+        <li><b>Move / dig:</b> hold a direction on the D-pad, or WASD / arrow keys. Space digs the way you face.</li>
+        <li><b>Cargo full?</b> Tap RETURN LIFT (or R) to sell the haul — or risk going deeper.</li>
+        <li><b>Chain bonus:</b> mining the same crystal type back-to-back pays up to double.</li>
+        <li><b>Magma</b> burns hull. If the hull cracks, you drop 30% of the haul.</li>
+        <li><b>Ore</b> buys permanent gear in the Shop: drill, lantern, cargo, hull.</li>
+        <li><b>Class:</b> your miner NFT class comes from your Agent ID handle on-chain. Pick it on the Play screen to play as your own.</li>
+        <li>The mine is seeded fresh every day — same tunnels for every miner today. The Magma Gate waits at 5,000 m.</li>
+      </ul>
+      <button class="ghostBtn" data-back>← Main menu</button>
+    </div>
+
+    <div class="overlay hidden" id="startScreen">
       <span class="tag">PROTOTYPE · SEASON 1</span>
       <h1>DEEP<b>SHARD</b></h1>
       <p>One shared mine. <b style="color:#fff">1,531 miners</b> dug it to <b style="color:#fff">4,168 m</b> — Crystal Field. Now you dive it yourself.</p>
@@ -127,6 +200,7 @@
       <div id="classRow"></div>
       <p id="classDesc"></p>
       <button class="bigBtn" id="btnStart">⛏ START DIVE</button>
+      <button class="ghostBtn" data-back>← Main menu</button>
       <p class="foot" id="saveLine"></p>
       <p class="foot">Hold a direction to dig · WASD / arrows on keyboard · Space = dig · R = lift<br>
       Your miner NFT class is set by your Agent ID handle on-chain — pick it above to play as your own.<br>
@@ -142,6 +216,7 @@
       <div id="upRow"></div>
       <button class="bigBtn" id="btnAgain">⛏ DIVE AGAIN</button>
       <button class="ghostBtn" id="btnHome">Change class</button>
+      <button class="ghostBtn" id="btnEndMenu">Main menu</button>
       <p class="foot" id="endFoot"></p>
     </div>
   </div>
@@ -490,7 +565,7 @@ function startDive(){
   deepestRow=py;bossDown=false;floaters=[];
   camX=px*TILE;camY=py*TILE;
   state="dive";
-  $("startScreen").classList.add("hidden");$("endScreen").classList.add("hidden");
+  for(const id of ["mainMenu","shopScreen","boardScreen","helpScreen","startScreen","endScreen"])$(id).classList.add("hidden");
   toast("Crystal Field · fill the cargo, watch the lantern");
   updateHUD();
 }
@@ -533,16 +608,18 @@ const UPS=[
  {key:"cargo",name:"💎 Cargo",desc:"+2 slots"},
  {key:"hull",name:"🛡 Hull",desc:"+25 hull"}];
 const upCost=k=>Math.round(40*Math.pow(1.75,save.up[k]));
-function renderUpgrades(){
-  $("upRow").innerHTML="";
+function renderUpgrades(rowId){
+  const row=$(rowId||"upRow");row.innerHTML="";
   for(const u of UPS){
     const b=document.createElement("button");b.className="up";
     const cost=upCost(u.key);
     b.innerHTML="<b>"+u.name+" Lv "+save.up[u.key]+"</b>"+u.desc+"<br>"+cost+" ore";
     b.disabled=save.ore<cost;
-    b.onclick=()=>{if(save.ore<cost)return;save.ore-=cost;save.up[u.key]++;persist();sfx.pop();renderUpgrades();
-      $("haulStats").children[1].querySelector("b").textContent=save.ore;};
-    $("upRow").appendChild(b);
+    b.onclick=()=>{if(save.ore<cost)return;save.ore-=cost;save.up[u.key]++;persist();sfx.pop();
+      renderUpgrades(rowId);renderUpgrades();renderMenu();
+      const hs=$("haulStats").children[1];if(hs)hs.querySelector("b").textContent=save.ore;
+      $("shopOre").textContent=save.ore+" ore banked";};
+    row.appendChild(b);
   }
 }
 
@@ -991,7 +1068,7 @@ const KEYMAP={ArrowUp:"up",KeyW:"up",ArrowDown:"down",KeyS:"down",ArrowLeft:"lef
 window.addEventListener("keydown",e=>{
   const k=KEYMAP[e.code];if(k){keys[k]=true;e.preventDefault()}
   if(e.code==="KeyR"&&state==="dive")endDive("lift");
-  if(e.code==="Enter"&&state!=="dive")startDive();
+  if(e.code==="Enter"&&state!=="dive"&&(!$("startScreen").classList.contains("hidden")||!$("endScreen").classList.contains("hidden")))startDive();
 });
 window.addEventListener("keyup",e=>{const k=KEYMAP[e.code];if(k)keys[k]=false});
 
@@ -1010,13 +1087,40 @@ function renderClasses(){
     ?("Dives "+save.dives+" · best "+save.best.toLocaleString()+" m · "+save.ore+" ore banked · 🔥 Day "+save.streak)
     :"First dive? The mine is seeded fresh every day — same tunnels for every miner today.";
 }
+/* ---------- main menu ---------- */
+const MENU_SCREENS=["mainMenu","shopScreen","boardScreen","helpScreen","startScreen","endScreen"];
+function showScreen(id){for(const s of MENU_SCREENS)$(s).classList.toggle("hidden",s!==id)}
+function renderMenu(){
+  $("menuStats").innerHTML="<span>🔥 Day <b>"+save.streak+"</b></span><span>💎 <b>"+save.ore+"</b> ore</span>"+
+    "<span>⛏ <b>"+save.dives+"</b> dives</span><span>🏆 best <b>"+save.best.toLocaleString()+" m</b></span>";
+  const gear=UPS.map(u=>u.name.split(" ").slice(1).join(" ")+" Lv "+save.up[u.key]).join(" · ");
+  $("boardRows").innerHTML=
+    "<div><span>🏆 Best dive depth</span><b>"+save.best.toLocaleString()+" m</b></div>"+
+    "<div><span>⛏ Dives completed</span><b>"+save.dives+"</b></div>"+
+    "<div><span>💎 Ore banked</span><b>"+save.ore+"</b></div>"+
+    "<div><span>🔥 Streak</span><b>Day "+save.streak+"</b></div>"+
+    "<div><span>🎒 Gear</span><b>"+gear+"</b></div>"+
+    "<div><span>◆ Shared mine</span><b>"+BASE_DEPTH.toLocaleString()+" m</b></div>";
+  $("shopOre").textContent=save.ore+" ore banked";
+}
+function goMenu(){state="menu";grid=null;renderMenu();renderClasses();showScreen("mainMenu")}
+$("btnMenuPlay").onclick=()=>{sfx.pop();renderClasses();showScreen("startScreen")};
+$("btnMenuShop").onclick=()=>{sfx.pop();renderMenu();renderUpgrades("shopRow");showScreen("shopScreen")};
+$("btnMenuBoard").onclick=()=>{sfx.pop();renderMenu();showScreen("boardScreen")};
+$("btnMenuHelp").onclick=()=>{sfx.pop();showScreen("helpScreen")};
+for(const b of document.querySelectorAll("[data-back]"))b.onclick=()=>{sfx.pop();goMenu()};
+$("btnEndMenu").onclick=goMenu;
 $("btnStart").onclick=startDive;
 $("btnAgain").onclick=startDive;
-$("btnHome").onclick=()=>{state="menu";grid=null;$("endScreen").classList.add("hidden");
-  $("startScreen").classList.remove("hidden");renderClasses()};
+$("btnHome").onclick=()=>{state="menu";grid=null;renderClasses();showScreen("startScreen")};
 
 /* ---------- boot ---------- */
-buildSprites();resize();renderClasses();
+buildSprites();resize();renderClasses();renderMenu();
+{const scr=new URLSearchParams(location.search).get("screen");
+ if(scr==="shop"){$("btnMenuShop").onclick()}
+ else if(scr==="board"){$("btnMenuBoard").onclick()}
+ else if(scr==="help"){$("btnMenuHelp").onclick()}
+ else if(scr==="play"){$("btnMenuPlay").onclick()}}
 oil=oilMax=100;hull=hullMax=100;cargo=0;cargoMax=8;cargoKinds=[];py=2;
 updateHUD();
 /* ?demo stages the mockup scene (screenshot / preview only, no rewards) */
