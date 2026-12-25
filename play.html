@@ -6,6 +6,7 @@
 <title>DeepShard — Active Dive</title>
 <meta name="description" content="DeepShard Active Dive prototype. Pick your miner class, dig the Crystal Field, fill your cargo, and ride the lift home before the lantern dies.">
 <link rel="icon" href="/img/crest-crystal.png">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;background:#04070c;color:#e8f6f4;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
@@ -147,9 +148,28 @@
         <button class="menuBtn" id="btnMenuShop">🛒 SHOP</button>
         <button class="menuBtn" id="btnMenuBoard">🏆 LEADERBOARD</button>
         <button class="menuBtn" id="btnMenuHelp">❓ HELP</button>
+        <button class="menuBtn" id="btnMenuInvite">👥 INVITE FRIENDS</button>
       </div>
       <div class="menuStats" id="menuStats"></div>
       <p class="foot"><a href="/">deepshard.app</a> · free mint for Agent ID holders</p>
+    </div>
+
+    <div class="overlay hidden" id="inviteScreen">
+      <span class="tag">CREW · REFERRAL</span>
+      <h1>INVITE <b>FRIENDS</b></h1>
+      <p>Bring your crew into the mine. Share your link — friends open DeepShard right inside Telegram and start diving.</p>
+      <div class="board" style="width:min(360px,90%)">
+        <div><span>🔗 Your invite link</span></div>
+        <div style="word-break:break-all;font-size:13px;color:#5ff2dd" id="inviteLink">https://t.me/DeepShardGameBot</div>
+        <div><span>👥 Friends invited</span><b id="inviteCount">—</b></div>
+        <div><span>🎁 Referral rewards</span><b style="color:#ffb02e">COMING SOON</b></div>
+      </div>
+      <p class="foot" id="inviteNote">Open the game from Telegram to get your personal referral link. Rewards are not live yet — nothing is promised.</p>
+      <div class="menuBtns">
+        <button class="menuBtn primary" id="btnInviteShare">✈ SHARE ON TELEGRAM</button>
+        <button class="menuBtn" id="btnInviteCopy">📋 COPY LINK</button>
+      </div>
+      <button class="ghostBtn" data-back>← Main menu</button>
     </div>
 
     <div class="overlay hidden" id="shopScreen">
@@ -1088,7 +1108,22 @@ function renderClasses(){
     :"First dive? The mine is seeded fresh every day — same tunnels for every miner today.";
 }
 /* ---------- main menu ---------- */
-const MENU_SCREENS=["mainMenu","shopScreen","boardScreen","helpScreen","startScreen","endScreen"];
+const MENU_SCREENS=["mainMenu","shopScreen","boardScreen","helpScreen","startScreen","endScreen","inviteScreen"];
+/* ---------- invite / referral (placeholder: rewards not live) ---------- */
+function inviteUrl(){
+  const tg=window.Telegram&&Telegram.WebApp;
+  const uid=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id;
+  return uid?("https://t.me/DeepShardGameBot?start=ref_"+uid):"https://t.me/DeepShardGameBot";
+}
+function renderInvite(){
+  const tg=window.Telegram&&Telegram.WebApp;
+  const uid=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id;
+  $("inviteLink").textContent=inviteUrl();
+  $("inviteCount").textContent="—";
+  $("inviteNote").textContent=uid
+    ?"This is your personal link. Referral rewards are not live yet — inviting now just grows the crew."
+    :"Open the game from Telegram to get your personal referral link. Rewards are not live yet — nothing is promised.";
+}
 function showScreen(id){for(const s of MENU_SCREENS)$(s).classList.toggle("hidden",s!==id)}
 function renderMenu(){
   $("menuStats").innerHTML="<span>🔥 Day <b>"+save.streak+"</b></span><span>💎 <b>"+save.ore+"</b> ore</span>"+
@@ -1108,6 +1143,18 @@ $("btnMenuPlay").onclick=()=>{sfx.pop();renderClasses();showScreen("startScreen"
 $("btnMenuShop").onclick=()=>{sfx.pop();renderMenu();renderUpgrades("shopRow");showScreen("shopScreen")};
 $("btnMenuBoard").onclick=()=>{sfx.pop();renderMenu();showScreen("boardScreen")};
 $("btnMenuHelp").onclick=()=>{sfx.pop();showScreen("helpScreen")};
+$("btnMenuInvite").onclick=()=>{sfx.pop();renderInvite();showScreen("inviteScreen")};
+$("btnInviteShare").onclick=()=>{
+  const text="DeepShard is a real game now. Dive the Crystal Field with me — fill your cargo, ride the lift home before the lantern dies.";
+  const share="https://t.me/share/url?url="+encodeURIComponent(inviteUrl())+"&text="+encodeURIComponent(text);
+  const tg=window.Telegram&&Telegram.WebApp;
+  if(tg&&tg.openTelegramLink)tg.openTelegramLink(share);
+  else window.open(share,"_blank");
+};
+$("btnInviteCopy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(inviteUrl());toast("Invite link copied!")}
+  catch(e){toast(inviteUrl())}
+};
 for(const b of document.querySelectorAll("[data-back]"))b.onclick=()=>{sfx.pop();goMenu()};
 $("btnEndMenu").onclick=goMenu;
 $("btnStart").onclick=startDive;
@@ -1120,7 +1167,8 @@ buildSprites();resize();renderClasses();renderMenu();
  if(scr==="shop"){$("btnMenuShop").onclick()}
  else if(scr==="board"){$("btnMenuBoard").onclick()}
  else if(scr==="help"){$("btnMenuHelp").onclick()}
- else if(scr==="play"){$("btnMenuPlay").onclick()}}
+ else if(scr==="play"){$("btnMenuPlay").onclick()}
+ else if(scr==="invite"){$("btnMenuInvite").onclick()}}
 oil=oilMax=100;hull=hullMax=100;cargo=0;cargoMax=8;cargoKinds=[];py=2;
 updateHUD();
 /* ?demo stages the mockup scene (screenshot / preview only, no rewards) */
