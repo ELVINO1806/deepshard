@@ -7,14 +7,14 @@ const crypto = require('crypto');
 const SECRET_HASH = '90fbb05ddffd1c74128e009e61f354b68b667d62ebb000c40f825b6163b4da2f';
 
 const PLAY_URL = 'https://www.deepshard.app/play.html';
-const WELCOME_PHOTO = 'https://www.deepshard.app/img/hero-descent.webp';
+const WELCOME_ANIMATION = 'https://www.deepshard.app/img/welcome-dig.mp4';
 
 function welcome(chatId, firstName) {
   const hello = firstName ? `Hello, ${firstName}!` : 'Hello, miner!';
   return {
-    method: 'sendPhoto',
+    method: 'sendAnimation',
     chat_id: chatId,
-    photo: WELCOME_PHOTO,
+    animation: WELCOME_ANIMATION,
     caption:
       `⛏️ ${hello}\n\n` +
       'Welcome to DeepShard — Active Dive.\n' +
