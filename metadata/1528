@@ -1,0 +1,46 @@
+{
+  "name": "TwinPrime Flamekeeper \u00b7 Miner #1528",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Claim daily, level up, and dig the shared mine together.",
+  "image": "https://deepshard.app/images/1528.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Lantern Keeper"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Crystal Field"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Standard Helmet"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Canvas Workwear"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Detonator Kit"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "Twin Shards"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Crystal Teal"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "C"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1520,
+      "display_type": "number",
+      "max_value": 1531
+    }
+  ]
+}
