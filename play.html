@@ -314,9 +314,9 @@ const PAL={
 };
 /* painterly assets (own generated art, see ASSETS-play.md) */
 const ART={};
-for(const n of["miner","crystal","tile-rock","tile-floor"]){
+for(const n of["miner","miner-idle","miner-walk","cart","scaffold","crystal","tile-rock","tile-floor"]){
   const im=new Image();
-  im.onload=()=>{ART[n]=im;if(n!=="miner"&&typeof SPR!=="undefined")buildSprites()};
+  im.onload=()=>{ART[n]=im;if(!n.startsWith("miner")&&n!=="cart"&&n!=="scaffold"&&typeof SPR!=="undefined")buildSprites()};
   im.src="img/play/"+n+".webp";
 }
 function buildSprites(){
@@ -374,8 +374,12 @@ function buildSprites(){
       g.save();if(flip){g.translate(s,0);g.scale(-1,1)}
       g.drawImage(rock,0,0,s,s);g.restore();
       if(tint){g.fillStyle=tint;g.fillRect(0,0,s,s)}
-      g.strokeStyle="rgba(0,0,0,.55)";g.lineWidth=5;g.strokeRect(0,0,s,s);
-      g.fillStyle="rgba(255,230,190,.14)";g.fillRect(3,3,s-6,3)});
+      const fg=g.createLinearGradient(0,s*0.62,0,s);
+      fg.addColorStop(0,"rgba(0,0,0,0)");fg.addColorStop(1,"rgba(0,0,0,.52)");
+      g.fillStyle=fg;g.fillRect(0,s*0.62,s,s*0.38);
+      g.fillStyle="rgba(255,214,160,.20)";g.fillRect(3,3,s-6,4);
+      g.fillStyle="rgba(0,0,0,.35)";g.fillRect(0,s-5,s,5);
+      g.strokeStyle="rgba(0,0,0,.6)";g.lineWidth=5;g.strokeRect(0,0,s,s)});
     const withCrys=(tint,flip,hue,scale)=>makeSprite((g,s)=>{
       g.save();if(flip){g.translate(s,0);g.scale(-1,1)}
       g.drawImage(rock,0,0,s,s);g.restore();
@@ -387,10 +391,16 @@ function buildSprites(){
     if(floor)SPR.empty=[0,1,2].map(v=>makeSprite((g,s)=>{
       g.save();if(v===1){g.translate(s,0);g.scale(-1,1)}
       if(v===2){g.translate(0,s);g.scale(1,-1)}
-      g.save();try{g.filter="brightness(.66) saturate(.88)"}catch(e){}
-      g.drawImage(floor,0,0,s,s);g.restore();g.restore();
-      g.fillStyle="rgba(24,12,2,.34)";g.fillRect(0,0,s,s);
-      g.strokeStyle="rgba(0,0,0,.5)";g.lineWidth=5;g.strokeRect(0,0,s,s)}));
+      g.save();try{g.filter="brightness(.80) saturate(.96)"}catch(e){}
+      g.drawImage(floor,58,58,140,140,0,0,s,s);g.restore();g.restore();
+      g.fillStyle=["rgba(30,14,2,.14)","rgba(52,26,4,.10)","rgba(16,8,0,.20)"][v];g.fillRect(0,0,s,s);
+      const wg=g.createLinearGradient(0,0,0,s);
+      wg.addColorStop(0,"rgba(255,190,110,.05)");wg.addColorStop(1,"rgba(0,0,0,.30)");
+      g.fillStyle=wg;g.fillRect(0,0,s,s);
+      const rr=mulberry32(2100+v*37);
+      for(let i=0;i<26;i++){g.fillStyle=rr()<.5?"rgba(0,0,0,.20)":"rgba(255,220,170,.10)";
+        g.beginPath();g.ellipse(rr()*s,rr()*s,1.5+rr()*5,1+rr()*3,rr()*3,0,7);g.fill();}
+      g.strokeStyle="rgba(0,0,0,.20)";g.lineWidth=2.5;g.strokeRect(0,0,s,s)}));
     SPR.dirt=[base("rgba(96,54,16,.20)",0),base("rgba(62,36,10,.30)",1),
       base("rgba(120,72,22,.12)",1),base("rgba(42,26,8,.36)",0)];
     SPR.stone=[base("rgba(72,96,128,.36)",0),base("rgba(52,72,104,.44)",1),
@@ -408,7 +418,7 @@ function buildSprites(){
   }
 }
 function spriteFor(t,v){
-  switch(t){case T.EMPTY:return SPR.empty[v&1];case T.DIRT:return SPR.dirt[v&3];case T.STONE:return SPR.stone[v&3];
+  switch(t){case T.EMPTY:return SPR.empty[v%3];case T.DIRT:return SPR.dirt[v&3];case T.STONE:return SPR.stone[v&3];
     case T.CRYSTAL:return SPR.crystal[v&3];case T.AMBER:return SPR.amber[v%3];case T.RAINBOW:return SPR.rainbow;
     case T.HARD:return SPR.hard[v&1];case T.MAGMA:return SPR.magma[v&1];case T.BOSS:return SPR.boss;default:return SPR.bedrock}
 }
@@ -657,15 +667,17 @@ function updateHUDLight(){updateHUD()}
 
 /* ---------- miner drawing (procedural character) ---------- */
 function drawMiner(g,x,y,t){
-  if(ART.miner){
-    const im=ART.miner,bob=walkT>0?Math.abs(Math.sin(t*14))*4:Math.sin(t*2.2)*1.6;
-    const h=TILE*2.42,w=h*im.width/im.height;
+  const pose=swing>0.05?ART.miner:(walkT>0.08?(ART["miner-walk"]||ART.miner):(ART["miner-idle"]||ART.miner));
+  if(pose){
+    const im=pose,bob=walkT>0.08?Math.abs(Math.sin(t*13))*5:Math.sin(t*2.2)*1.8;
+    const h=TILE*2.78,w=h*im.width/im.height;
     g.save();g.translate(x,y+TILE/2+8-bob);
     g.fillStyle="rgba(0,0,0,.45)";g.beginPath();
     g.ellipse(0,2,w*0.34,7,0,0,7);g.fill();
-    g.scale(face*(1/Math.sqrt(squash)),squash);
-    if(swing>0)g.rotate(-Math.sin((1-swing)*Math.PI)*0.14);
-    g.shadowColor="rgba(255,166,32,.55)";g.shadowBlur=18;
+    g.scale(face*(1/Math.sqrt(squash)),squash*(walkT>0.08?1:1+Math.sin(t*2.2)*0.008));
+    if(swing>0.05)g.rotate(-Math.sin((1-swing)*Math.PI)*0.16);
+    else if(walkT>0.08)g.rotate(Math.sin(t*13)*0.035);
+    g.shadowColor="rgba(255,166,32,.6)";g.shadowBlur=20;
     g.drawImage(im,-w/2,-h,w,h);
     g.restore();return;
   }
@@ -770,6 +782,9 @@ function drawMiner(g,x,y,t){
 /* props anchored in the world: wooden lift scaffold left of the entry
    shaft, crystal cart on rails right of it — as in the mockup */
 function drawScaffold(g,x,yTop,h,t){
+  if(ART.scaffold){const im=ART.scaffold,ww=TILE*2.55,hh=ww*im.height/im.width;
+    g.save();g.shadowColor="rgba(0,0,0,.7)";g.shadowBlur=16;
+    g.drawImage(im,x-ww*0.30,yTop+h-hh,ww,hh);g.restore();return;}
   g.save();g.translate(x,yTop);
   g.strokeStyle="#6b4a26";g.lineWidth=7;g.lineCap="round";
   g.beginPath();g.moveTo(0,0);g.lineTo(6,h);g.moveTo(44,0);g.lineTo(38,h);g.stroke();
@@ -796,6 +811,11 @@ function drawScaffold(g,x,yTop,h,t){
   g.restore();
 }
 function drawCart(g,x,y,t){
+  if(ART.cart){const im=ART.cart,ww=TILE*2.4,hh=ww*im.height/im.width;
+    g.save();g.shadowColor="rgba(0,0,0,.75)";g.shadowBlur=18;
+    g.drawImage(im,x-14,y-hh+TILE*1.55,ww,hh);g.restore();
+    g.save();g.globalCompositeOperation="lighter";g.globalAlpha=0.32+0.08*Math.sin(t*2.4);
+    const gs=TILE*3.4;g.drawImage(SPR.glowTeal,x+ww/2-14-gs/2,y-hh+TILE*1.1-gs/2,gs,gs);g.restore();return;}
   g.save();g.translate(x,y);
   /* rails */
   g.strokeStyle="#4d4238";g.lineWidth=5;g.lineCap="round";
@@ -877,7 +897,7 @@ function render(t){
     if(tt===T.CRYSTAL||tt===T.AMBER||tt===T.RAINBOW||tt===T.MAGMA){
       const spr=(tt===T.AMBER||tt===T.MAGMA)?SPR.glowAmber:SPR.glowTeal;
       const gs=TILE*2.1;
-      ctx.globalAlpha=0.5+0.14*Math.sin(t*2.6+x*1.7+y*2.3);
+      ctx.globalAlpha=0.34+0.10*Math.sin(t*2.6+x*1.7+y*2.3);
       ctx.drawImage(spr,ox+x*TILE+TILE/2-gs/2,oy+y*TILE+TILE/2-gs/2,gs,gs);
     }
   }
@@ -912,18 +932,22 @@ function render(t){
   const st=stats();
   const lx=ox+px*TILE+TILE/2,ly=oy+py*TILE+TILE/2;
   const oilFrac=state==="dive"?clamp(oil/oilMax,0,1):1;
-  const radius=(138+112*oilFrac)*st.light*(VW<420?0.94:1.12);
+  const flick=1+Math.sin(t*11.3)*0.012+Math.sin(t*23.7)*0.008;
+  const radius=(138+112*oilFrac)*st.light*(VW<420?0.94:1.12)*flick;
   let grad=ctx.createRadialGradient(lx,ly,10,lx,ly,radius*1.75);
-  grad.addColorStop(0,"rgba(255,176,80,0.20)");
-  grad.addColorStop(0.38,"rgba(255,150,60,0.07)");
-  grad.addColorStop(0.58,"rgba(0,0,0,0.48)");
-  grad.addColorStop(1,"rgba(1,4,8,0.96)");
+  grad.addColorStop(0,"rgba(255,182,84,0.16)");
+  grad.addColorStop(0.34,"rgba(255,150,60,0.045)");
+  grad.addColorStop(0.52,"rgba(2,6,10,0.42)");
+  grad.addColorStop(0.78,"rgba(1,4,8,0.82)");
+  grad.addColorStop(1,"rgba(0,2,5,0.97)");
   ctx.fillStyle=grad;ctx.fillRect(0,0,VW,VH);
   /* teal rim glow around the light pool */
-  ctx.save();ctx.globalCompositeOperation="lighter";ctx.globalAlpha=0.5;
-  const gs=radius*2.3;
+  ctx.save();ctx.globalCompositeOperation="lighter";ctx.globalAlpha=0.30;
+  const gs=radius*2.05;
   ctx.drawImage(SPR.glowAmber,lx-gs/2,ly-gs/2,gs,gs);
   ctx.restore();
+  ctx.save();ctx.globalCompositeOperation="lighter";ctx.globalAlpha=0.5;
+  const ls=TILE*2.6;ctx.drawImage(SPR.glowAmber,lx-face*TILE*0.55-ls/2,ly+TILE*0.25-ls/2,ls,ls);ctx.restore();
   drawCaveWalls(ctx,t);
   /* floaters */
   ctx.font="900 17px system-ui";ctx.textAlign="center";
