@@ -1,0 +1,46 @@
+{
+  "name": "LanternMinor Detonator \u00b7 Miner #1512",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Claim daily, level up, and dig the shared mine together.",
+  "image": "https://deepshard.app/images/1512.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Blaster"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Old Tunnels"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Goggle Helm"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Leather Harness"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Lantern Staff"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "Amber Shard"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Firefly Gold"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "C"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1517,
+      "display_type": "number",
+      "max_value": 1531
+    }
+  ]
+}

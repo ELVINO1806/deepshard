@@ -1,0 +1,46 @@
+{
+  "name": "Scarlet Shinekeeper \u00b7 Miner #1504",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Claim daily, level up, and dig the shared mine together.",
+  "image": "https://deepshard.app/images/1504.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Lantern Keeper"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Topsoil"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Bandana"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Canvas Workwear"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Pickaxe"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "None"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Lantern Warm"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "C"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1531,
+      "display_type": "number",
+      "max_value": 1531
+    }
+  ]
+}
