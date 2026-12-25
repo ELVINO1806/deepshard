@@ -85,6 +85,8 @@ On every visit until then:
 ## Official links
 
 - Website: https://deepshard.app/
+- Play Active Dive: https://www.deepshard.app/play.html — playable browser game, five miner classes, main menu, shop, leaderboard, help, invite friends. Ore/upgrades are in-game only; no payment is taken in the BNB Market yet (coming soon labels).
+- Telegram: https://t.me/DeepShardGameBot — same game inside Telegram, with welcome message and Play/Shop/Invite buttons.
 - Mirror: https://deepshard-mine.vercel.app/ stays live as a fallback; deepshard.app is the primary home.
 - Contract: 0xC463960af285b7EDA0909D362Ae31783597C2076
 - X: https://x.com/geordiomint

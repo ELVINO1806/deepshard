@@ -22,6 +22,8 @@
 ## Links
 
 - Website: https://deepshard.app/
+- Play Active Dive (browser game): https://www.deepshard.app/play.html — pick one of the five miner classes, dive the Crystal Field, fill your cargo, ride the lift home before the lantern dies. Main menu, shop, leaderboard, help and invite friends included. Ore and upgrades are inside the game only.
+- Telegram game bot: https://t.me/DeepShardGameBot — opens the same Active Dive game inside Telegram.
 - Mirror: https://deepshard-mine.vercel.app/ stays live as a fallback; deepshard.app is the primary home.
 - Contract: 0xC463960af285b7EDA0909D362Ae31783597C2076 (BscScan: https://bscscan.com/address/0xC463960af285b7EDA0909D362Ae31783597C2076)
 - X: https://x.com/geordiomint

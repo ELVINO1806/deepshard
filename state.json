@@ -6,6 +6,10 @@
   },
   "announcements": [
     {
+      "date": "2026-12-25",
+      "text": "DeepShard is playable now. Active Dive launched 25 December 2026 at https://www.deepshard.app/play.html and on Telegram at https://t.me/DeepShardGameBot. Pick your miner class, dive the Crystal Field, fill your cargo, and ride the lift home before the lantern dies. Main menu, shop, leaderboard, help and invite friends are live. Ore and upgrades stay inside the game."
+    },
+    {
       "date": "2026-12-23",
       "text": "DeepShard has its own home now: https://deepshard.app went live on 23 December 2026. The contract metadata base URI finally resolves, so miner portraits are showing on OpenSea. The old https://deepshard-mine.vercel.app/ address stays live as a mirror. Last verified count that morning: 1,458 miners, shared depth 3,840 m inside the Crystal Field, 1,875 free mints left of 3,333 for Agent ID holders, gas only, max 2 per wallet."
     },
@@ -337,6 +341,19 @@
       },
       "lookup": "https://deepshard.app/rarity.html",
       "note": "Names and tiers are a presentation layer on the website. Portraits and the contract did not change. Rarity is a supply fact, not a price promise."
+    },
+    "activeDive": {
+      "url": "https://www.deepshard.app/play.html",
+      "telegramBot": "https://t.me/DeepShardGameBot",
+      "launched": "2026-12-25",
+      "description": "Playable browser and Telegram game: pick one of five miner classes, dive the Crystal Field, fill cargo with crystal, ride the lift home before lantern oil dies. Main menu, shop, leaderboard, help, invite friends. Ore and upgrades are in-game only; BNB Market items are coming soon and take no payment yet.",
+      "classes": [
+        "Driller",
+        "Blaster",
+        "Engineer",
+        "Cartographer",
+        "Lantern Keeper"
+      ]
     }
   },
   "mint": {
@@ -373,13 +390,14 @@
     "number": 1,
     "status": "open"
   },
-  "version": 38,
-  "updatedAt": "2026-12-23T16:34:41.815Z",
+  "version": 39,
+  "updatedAt": "2026-12-25T17:35:27.885577Z",
   "website": "https://deepshard.app/",
   "onePager": "https://deepshard.app/glance.html",
   "social": {
     "x": "https://x.com/geordiomint",
-    "zealy": "https://zealy.io/cw/deepshard/questboard"
+    "zealy": "https://zealy.io/cw/deepshard/questboard",
+    "telegram": "https://t.me/DeepShardGameBot"
   },
   "questBoard": "https://zealy.io/cw/deepshard/questboard",
   "guides": {
