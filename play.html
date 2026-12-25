@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>DeepShard — Active Dive</title>
+<meta name="description" content="DeepShard Active Dive prototype. Pick your miner class, dig the Crystal Field, fill your cargo, and ride the lift home before the lantern dies.">
+<link rel="icon" href="/img/crest-crystal.png">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#04070c;color:#e8f6f4;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+  body{min-height:100dvh;display:flex;justify-content:center;background:radial-gradient(120% 60% at 50% 0%,#0a1a24 0%,#04070c 60%)}
+  #wrap{width:min(520px,100vw);height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden;background:#060b12;box-shadow:0 0 60px rgba(0,229,204,.12)}
+  /* ---------- HUD ---------- */
+  #hud{flex:0 0 auto;padding:8px 10px 6px;background:linear-gradient(180deg,#0a1620,#060d15);border-bottom:1px solid rgba(45,226,204,.25);z-index:5}
+  #hudTop{display:flex;align-items:center;gap:8px}
+  #logo{font-weight:900;letter-spacing:.5px;font-size:19px;line-height:1;color:#fff;text-shadow:0 0 12px rgba(45,226,204,.55)}
+  #logo b{color:#ffb02e}
+  #logo small{display:block;font-size:8.5px;letter-spacing:3px;color:#2de2cc;font-weight:700;margin-top:2px}
+  #depthPill{flex:1;text-align:center;background:rgba(10,30,40,.85);border:1px solid rgba(45,226,204,.55);border-radius:999px;padding:5px 6px 4px;box-shadow:inset 0 0 14px rgba(45,226,204,.18)}
+  #depthPill .big{font-size:21px;font-weight:800;color:#fff;line-height:1}
+  #depthPill .sub{font-size:9px;letter-spacing:1.6px;color:#7fd8cc;text-transform:uppercase}
+  #layerBox{text-align:right;min-width:92px}
+  #layerName{color:#2de2cc;font-weight:800;font-size:14px;line-height:1.1}
+  #layerBox small{letter-spacing:3px;font-size:8.5px;color:#8fb8b2}
+  #streak{display:inline-block;margin-top:3px;background:rgba(60,26,4,.85);border:1px solid rgba(255,140,40,.6);color:#ffb02e;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800}
+  #meters{display:flex;gap:10px;margin-top:8px;align-items:flex-end}
+  .meter{flex:1}
+  .meter label{font-size:11px;color:#cfe9e4;display:flex;justify-content:space-between;margin-bottom:3px}
+  .meter label b{color:#fff}
+  .bar{height:9px;border-radius:6px;background:#12202c;border:1px solid rgba(255,255,255,.14);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:6px;transition:width .18s}
+  #oilFill{background:linear-gradient(90deg,#ff7a18,#ffc02e);width:100%}
+  #hullFill{background:linear-gradient(90deg,#0fbfa8,#2de2cc);width:100%}
+  #cargoPips{display:flex;gap:3px;height:9px;align-items:center}
+  #cargoPips i{flex:1;height:9px;border-radius:3px;background:#12202c;border:1px solid rgba(255,255,255,.14)}
+  #cargoPips i.on{background:linear-gradient(180deg,#5ff2dd,#0fbfa8);box-shadow:0 0 6px rgba(45,226,204,.7)}
+  #cargoPips i.amber{background:linear-gradient(180deg,#ffd27a,#ff9a1e);box-shadow:0 0 6px rgba(255,176,46,.7)}
+  /* ---------- Stage ---------- */
+  #stage{flex:1;position:relative;min-height:0}
+  canvas#game{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  #toast{position:absolute;top:12px;left:50%;transform:translateX(-50%) translateY(-8px);background:rgba(6,20,28,.92);border:1px solid rgba(45,226,204,.6);color:#dffcf6;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap;z-index:8}
+  #toast.show{opacity:1;transform:translateX(-50%)}
+  #fps{position:absolute;top:6px;right:8px;font-size:10px;color:rgba(160,220,210,.55);z-index:6;pointer-events:none}
+  /* ---------- Controls ---------- */
+  #controls{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:10px 14px calc(12px + env(safe-area-inset-bottom));z-index:7;pointer-events:none}
+  #dpad{display:grid;grid-template-columns:56px 56px 56px;grid-template-rows:56px 56px 56px;gap:4px;pointer-events:auto}
+  .dbtn{background:rgba(8,26,36,.78);border:1.5px solid rgba(45,226,204,.65);border-radius:14px;color:#c9fff5;font-size:22px;display:flex;align-items:center;justify-content:center;user-select:none;touch-action:none;box-shadow:0 0 12px rgba(45,226,204,.18)}
+  .dbtn:active,.dbtn.held{background:rgba(20,70,84,.9)}
+  #btnUp{grid-column:2}#btnLeft{grid-column:1;grid-row:2}#btnRight{grid-column:3;grid-row:2}#btnDown{grid-column:2;grid-row:3}
+  #rightBtns{display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:auto}
+  #btnLift{background:rgba(8,26,36,.85);border:1.5px solid rgba(45,226,204,.7);color:#dffcf6;border-radius:999px;padding:12px 18px;font-weight:800;letter-spacing:1px;font-size:14px;touch-action:none;user-select:none}
+  #btnDig{width:112px;height:112px;border-radius:50%;border:3px solid #ffb02e;background:radial-gradient(circle at 50% 38%,#5a2c07,#2a1403 70%);color:#ffd9a0;font-weight:900;font-size:21px;letter-spacing:2px;box-shadow:0 0 26px rgba(255,150,30,.55),inset 0 0 22px rgba(255,150,30,.35);touch-action:none;user-select:none}
+  #btnDig:active,#btnDig.held{transform:scale(.95)}
+  /* ---------- Overlays ---------- */
+  .overlay{position:absolute;inset:0;background:rgba(3,8,13,.88);backdrop-filter:blur(3px);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;overflow-y:auto}
+  .overlay.hidden{display:none}
+  .overlay h1{margin:0 0 4px;font-size:34px;letter-spacing:1px;color:#fff;text-shadow:0 0 18px rgba(45,226,204,.6)}
+  .overlay h1 b{color:#ffb02e}
+  .overlay p{color:#b9dcd5;margin:6px 0;max-width:400px;line-height:1.45;font-size:15px}
+  .tag{display:inline-block;border:1px solid rgba(255,176,46,.7);color:#ffb02e;border-radius:999px;padding:2px 12px;font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:10px}
+  #classRow{display:flex;gap:8px;margin:14px 0 6px;flex-wrap:wrap;justify-content:center}
+  .cls{width:88px;background:rgba(10,28,38,.9);border:1.5px solid rgba(120,200,190,.3);border-radius:14px;padding:8px 4px 7px;cursor:pointer;color:#dffcf6}
+  .cls img{width:64px;height:64px;object-fit:cover;border-radius:10px;display:block;margin:0 auto 5px}
+  .cls b{font-size:12px;display:block;line-height:1.15}
+  .cls.sel{border-color:#ffb02e;box-shadow:0 0 16px rgba(255,176,46,.45)}
+  #classDesc{min-height:42px;font-size:14px;color:#ffe2b0}
+  .bigBtn{background:linear-gradient(180deg,#ffb02e,#ff7a18);border:none;color:#2a1403;font-weight:900;font-size:19px;letter-spacing:1px;border-radius:999px;padding:15px 44px;margin-top:14px;cursor:pointer;box-shadow:0 6px 26px rgba(255,140,30,.45)}
+  .bigBtn:active{transform:scale(.97)}
+  .ghostBtn{background:transparent;border:1.5px solid rgba(45,226,204,.6);color:#c9fff5;border-radius:999px;padding:11px 26px;font-weight:700;margin-top:10px;cursor:pointer}
+  #haulStats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;width:min(360px,90%)}
+  #haulStats div{background:rgba(10,28,38,.9);border:1px solid rgba(120,200,190,.25);border-radius:12px;padding:10px}
+  #haulStats b{display:block;font-size:21px;color:#fff}
+  #haulStats span{font-size:11px;letter-spacing:1.4px;color:#8fb8b2;text-transform:uppercase}
+  #upRow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+  .up{background:rgba(10,28,38,.95);border:1.5px solid rgba(45,226,204,.45);color:#dffcf6;border-radius:14px;padding:10px 12px;cursor:pointer;min-width:104px;font-size:13px}
+  .up b{display:block;font-size:14px;color:#fff}
+  .up:disabled{opacity:.38;cursor:default}
+  .foot{font-size:12px;color:#7fa8a1;margin-top:16px;line-height:1.5}
+  .foot a{color:#2de2cc}
+  #muteBtn{position:absolute;top:6px;left:8px;z-index:6;background:rgba(8,26,36,.7);border:1px solid rgba(120,200,190,.4);color:#c9fff5;border-radius:999px;width:34px;height:34px;font-size:15px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="hud">
+    <div id="hudTop">
+      <div id="logo">DEEP<b>SHARD</b><small>ACTIVE DIVE</small></div>
+      <div id="depthPill"><div class="big"><span id="depthNow">4,168</span> m</div><div class="sub">Shared depth · <span id="diveDepth">dive 0 m</span></div></div>
+      <div id="layerBox"><div id="layerName">Crystal Field</div><small>LAYER</small><br><span id="streak">🔥 Day 1</span></div>
+    </div>
+    <div id="meters">
+      <div class="meter"><label><span>🏮 Lantern Oil</span><b id="oilNum">100</b></label><div class="bar"><i id="oilFill"></i></div></div>
+      <div class="meter"><label><span>💎 Cargo</span><b id="cargoNum">0/8</b></label><div id="cargoPips"></div></div>
+      <div class="meter"><label><span>🛡 Hull</span><b id="hullNum">100</b></label><div class="bar"><i id="hullFill"></i></div></div>
+    </div>
+  </div>
+
+  <div id="stage">
+    <canvas id="game"></canvas>
+    <button id="muteBtn" title="Sound on/off">🔊</button>
+    <div id="fps"></div>
+    <div id="toast"></div>
+    <div id="controls">
+      <div id="dpad">
+        <div class="dbtn" id="btnUp">▲</div>
+        <div class="dbtn" id="btnLeft">◀</div>
+        <div class="dbtn" id="btnRight">▶</div>
+        <div class="dbtn" id="btnDown">▼</div>
+      </div>
+      <div id="rightBtns">
+        <button id="btnLift">⬆ RETURN LIFT</button>
+        <button id="btnDig">⛏<br>DIG</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="startScreen">
+      <span class="tag">PROTOTYPE · SEASON 1</span>
+      <h1>DEEP<b>SHARD</b></h1>
+      <p>One shared mine. <b style="color:#fff">1,531 miners</b> dug it to <b style="color:#fff">4,168 m</b> — Crystal Field. Now you dive it yourself.</p>
+      <p>Dig for crystal, fill your cargo, and ride the lift home before the lantern dies. The Magma Gate waits at 5,000 m.</p>
+      <div id="classRow"></div>
+      <p id="classDesc"></p>
+      <button class="bigBtn" id="btnStart">⛏ START DIVE</button>
+      <p class="foot" id="saveLine"></p>
+      <p class="foot">Hold a direction to dig · WASD / arrows on keyboard · Space = dig · R = lift<br>
+      Your miner NFT class is set by your Agent ID handle on-chain — pick it above to play as your own.<br>
+      <a href="/">deepshard.app</a> · free mint for Agent ID holders</p>
+    </div>
+
+    <div class="overlay hidden" id="endScreen">
+      <span class="tag" id="endTag">BACK AT THE SURFACE</span>
+      <h1 id="endTitle">Haul sold!</h1>
+      <p id="endLine"></p>
+      <div id="haulStats"></div>
+      <p style="margin-bottom:2px">Spend ore on gear — it stays yours every dive:</p>
+      <div id="upRow"></div>
+      <button class="bigBtn" id="btnAgain">⛏ DIVE AGAIN</button>
+      <button class="ghostBtn" id="btnHome">Change class</button>
+      <p class="foot" id="endFoot"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= DeepShard Active Dive prototype =================
+   Canvas 2D, fixed timestep 1/60, seeded mine (same seed for every
+   player today = one shared mine), tile grid Uint8Array, particle
+   pool, DOM HUD. No libraries. Ore is in-game only. */
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const lerp=(a,b,t)=>a+(b-a)*t;
+function mulberry32(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+
+/* ---------- persistent save ---------- */
+const SAVE_KEY="deepshard-dive-v1";
+let save={ore:0,dives:0,best:0,cls:"driller",up:{drill:0,lantern:0,cargo:0,hull:0},streak:0,lastDay:"",muted:false};
+try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(s&&typeof s==="object")save=Object.assign(save,s)}catch(e){}
+function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save))}catch(e){}}
+/* streak: real calendar days played */
+(function(){const today=new Date();const key=today.getFullYear()+"-"+(today.getMonth()+1)+"-"+today.getDate();
+  if(save.lastDay!==key){const y=new Date(today-864e5);const yk=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();
+    save.streak=(save.lastDay===yk)?(save.streak||0)+1:1;save.lastDay=key;persist();}
+  $("streak").textContent="🔥 Day "+save.streak;})();
+
+/* ---------- classes (the five on-chain classes) ---------- */
+const CLASSES={
+  driller:{name:"Driller",img:"/img/class-driller.webp",desc:"Drills 25% faster. Cargo −2. Built to go deep, fast.",dig:1.25,cargo:-2,oil:1,light:1},
+  blaster:{name:"Blaster",img:"/img/class-blaster.webp",desc:"Every dig also cracks the tiles beside your target.",dig:1,cargo:0,oil:1,light:1,blast:true},
+  engineer:{name:"Engineer",img:"/img/class-engineer.webp",desc:"Lantern sips oil (−30%). Hull patched +25 on every return.",dig:0.92,cargo:0,oil:0.7,light:1},
+  cartographer:{name:"Cartographer",img:"/img/class-cartographer.webp",desc:"Sees rich ore glowing through rock. Follows the richest vein.",dig:1,cargo:0,oil:1,light:1.1,radar:true},
+  lantern:{name:"Lantern Keeper",img:"/img/class-lantern.webp",desc:"Huge lantern glow, oil drains half as fast. Slower drill.",dig:0.9,cargo:0,oil:0.5,light:1.55}
+};
+let clsKey=CLASSES[save.cls]?save.cls:"driller";
+
+/* ---------- world ---------- */
+const W=28,H=112,TILE=48,BASE_DEPTH=4168,M_PER_ROW=8;
+const T={EMPTY:0,DIRT:1,STONE:2,CRYSTAL:3,AMBER:4,RAINBOW:5,HARD:6,MAGMA:7,BOSS:8,BEDROCK:9};
+const TILE_HP=[0,1,2,2,3,3,4,2,34,999];
+const TILE_VAL=[0,0,1,10,25,100,2,0,0,0];
+const BOSS_ROW=H-9;
+let grid,hp,variant,rng;
+function genMine(seed){
+  rng=mulberry32(seed);
+  grid=new Uint8Array(W*H);hp=new Uint8Array(W*H);variant=new Uint8Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const i=y*W+x;variant[i]=(rng()*4)|0;
+    if(x===0||x===W-1||y===H-1){grid[i]=T.BEDROCK;continue}
+    if(y<3){grid[i]=T.EMPTY;continue}
+    if(y>=BOSS_ROW&&y<BOSS_ROW+3){grid[i]=(x>=W/2-4&&x<W/2+4)?T.BOSS:T.HARD;hp[i]=TILE_HP[grid[i]];continue}
+    const depth=y/H,r=rng();
+    let t=T.DIRT;
+    const crystalP=0.10+depth*0.10, amberP=0.025+depth*0.05, stoneP=0.16+depth*0.22, hardP=depth>0.45?(depth-0.45)*0.35:0;
+    if(r<0.006+depth*0.010)t=T.RAINBOW;
+    else if(r<0.006+depth*0.010+amberP)t=T.AMBER;
+    else if(r<0.02+crystalP)t=T.CRYSTAL;
+    else if(r<0.02+crystalP+hardP)t=T.HARD;
+    else if(r<0.02+crystalP+hardP+stoneP)t=T.STONE;
+    if(depth>0.62&&rng()<0.035)t=T.MAGMA;
+    grid[i]=t;hp[i]=TILE_HP[t];
+  }
+  /* crystal veins: grow clusters */
+  for(let n=0;n<46;n++){let x=1+((rng()*(W-2))|0),y=4+((rng()*(H-16))|0);
+    const len=2+((rng()*5)|0);
+    for(let k=0;k<len;k++){const i=y*W+x;if(grid[i]===T.DIRT||grid[i]===T.STONE){grid[i]=rng()<0.22?T.AMBER:T.CRYSTAL;hp[i]=TILE_HP[grid[i]]}
+      x=clamp(x+((rng()*3)|0)-1,1,W-2);y=clamp(y+((rng()*3)|0)-1,3,H-12);}}
+  /* entry shaft */
+  const cx=W>>1;
+  for(let y=0;y<7;y++)for(let x=cx-1;x<=cx+1;x++){grid[y*W+x]=T.EMPTY;hp[y*W+x]=0}
+}
+const at=(x,y)=>(x<0||y<0||x>=W||y>=H)?T.BEDROCK:grid[y*W+x];
+
+/* ---------- tile sprites (pre-rendered, own art) ---------- */
+function makeSprite(draw){const c=document.createElement("canvas");c.width=c.height=96;draw(c.getContext("2d"),96);return c}
+function rockBase(g,s,top,mid,bot,seed){
+  const r=mulberry32(seed);
+  const grad=g.createLinearGradient(0,0,0,s);grad.addColorStop(0,top);grad.addColorStop(.5,mid);grad.addColorStop(1,bot);
+  g.fillStyle=grad;g.fillRect(0,0,s,s);
+  for(let i=0;i<26;i++){g.fillStyle=`rgba(${r()<.5?"255,230,200":"0,0,0"},${0.05+r()*0.10})`;
+    g.beginPath();g.ellipse(r()*s,r()*s,3+r()*13,2+r()*8,r()*3,0,7);g.fill()}
+  g.strokeStyle="rgba(0,0,0,.45)";g.lineWidth=2;
+  for(let i=0;i<4;i++){g.beginPath();let x=r()*s,y=r()*s;g.moveTo(x,y);
+    for(let k=0;k<3;k++){x+=(r()-.5)*36;y+=(r()-.5)*36;g.lineTo(x,y)}g.stroke()}
+  g.fillStyle="rgba(255,255,255,.13)";g.fillRect(0,0,s,3);
+  g.fillStyle="rgba(0,0,0,.4)";g.fillRect(0,s-4,s,4);g.fillRect(0,0,3,s);g.fillRect(s-3,0,3,s);
+}
+function crystalCluster(g,s,color,glow,seed,big){
+  const r=mulberry32(seed);const n=big?5:4;
+  for(let i=0;i<n;i++){
+    const cx=s*(0.24+0.52*(n===1?0.5:i/(n-1)))+(r()-.5)*10, baseY=s*0.92, h=s*(0.34+r()*0.42)*(big?1.15:1), w=s*(0.10+r()*0.07);
+    const lean=(r()-.5)*0.5;
+    g.save();g.translate(cx,baseY);g.rotate(lean);
+    g.shadowColor=glow;g.shadowBlur=16;
+    const grad=g.createLinearGradient(0,-h,0,0);grad.addColorStop(0,"#ffffff");grad.addColorStop(.35,color);grad.addColorStop(1,"#063a3a");
+    g.fillStyle=grad;g.beginPath();g.moveTo(-w,0);g.lineTo(-w*0.55,-h*0.72);g.lineTo(0,-h);g.lineTo(w*0.55,-h*0.72);g.lineTo(w,0);g.closePath();g.fill();
+    g.shadowBlur=0;g.fillStyle="rgba(255,255,255,.55)";
+    g.beginPath();g.moveTo(-w*0.4,0);g.lineTo(-w*0.2,-h*0.7);g.lineTo(0,-h);g.lineTo(0,0);g.closePath();g.fill();
+    g.restore();
+  }
+}
+const SPR={};
+function buildSprites(){
+  SPR.empty=[0,1].map(v=>makeSprite((g,s)=>{rockBase(g,s,"#241407","#180d04","#0d0602",100+v);
+    const r=mulberry32(200+v);g.fillStyle="rgba(255,190,110,.16)";
+    for(let i=0;i<14;i++){g.beginPath();g.arc(r()*s,r()*s,1.5+r()*2.5,0,7);g.fill()}}));
+  SPR.dirt=[0,1,2,3].map(v=>makeSprite((g,s)=>rockBase(g,s,"#5a3a1c","#40260f","#261505",300+v)));
+  SPR.stone=[0,1,2,3].map(v=>makeSprite((g,s)=>rockBase(g,s,"#4a4f5c","#31363f","#1b1f26",400+v)));
+  SPR.hard=[0,1].map(v=>makeSprite((g,s)=>{rockBase(g,s,"#3a3049","#262033","#140f1e",500+v);
+    g.strokeStyle="rgba(190,160,255,.5)";g.lineWidth=2.5;g.beginPath();g.moveTo(8,s-8);g.lineTo(s-8,8);g.stroke()}));
+  SPR.crystal=[0,1,2,3].map(v=>makeSprite((g,s)=>{rockBase(g,s,"#4a3319","#33200d","#1d1005",600+v);crystalCluster(g,s,"#19e3c8","rgba(45,226,204,.9)",700+v,false)}));
+  SPR.amber=[0,1,2].map(v=>makeSprite((g,s)=>{rockBase(g,s,"#4a3319","#33200d","#1d1005",800+v);crystalCluster(g,s,"#ffb02e","rgba(255,176,46,.95)",900+v,false)}));
+  SPR.rainbow=makeSprite((g,s)=>{rockBase(g,s,"#3d2c4a","#281b36","#150c20",1000);
+    crystalCluster(g,s,"#ff5fd2","rgba(255,95,210,.95)",1001,true);crystalCluster(g,s,"#2de2cc","rgba(45,226,204,.9)",1002,false)});
+  SPR.magma=[0,1].map(v=>makeSprite((g,s)=>{rockBase(g,s,"#33100a","#200a06","#100403",1100+v);
+    const r=mulberry32(1200+v);g.strokeStyle="#ff6a1a";g.lineWidth=5;g.shadowColor="#ff5a00";g.shadowBlur=14;
+    for(let i=0;i<4;i++){g.beginPath();let x=r()*s,y=0;g.moveTo(x,y);
+      while(y<s){y+=14+r()*16;x+=(r()-.5)*26;g.lineTo(x,y)}g.stroke()}}));
+  SPR.boss=makeSprite((g,s)=>{rockBase(g,s,"#57260e","#3c1808","#200c03",1300);
+    crystalCluster(g,s,"#ff8a2a","rgba(255,140,40,.95)",1301,true)});
+  SPR.bedrock=makeSprite((g,s)=>rockBase(g,s,"#23262e","#15181f","#0a0c10",1400));
+  SPR.crack=[1,2,3].map(stage=>makeSprite((g,s)=>{const r=mulberry32(1500+stage);
+    g.strokeStyle="rgba(0,0,0,.75)";g.lineWidth=2.5;
+    for(let i=0;i<stage*3;i++){g.beginPath();let x=s/2+(r()-.5)*20,y=s/2+(r()-.5)*20;g.moveTo(x,y);
+      for(let k=0;k<4;k++){x+=(r()-.5)*44;y+=(r()-.5)*44;g.lineTo(x,y)}g.stroke()}
+    g.strokeStyle="rgba(255,255,255,.35)";g.lineWidth=1;
+    for(let i=0;i<stage*2;i++){g.beginPath();g.moveTo(r()*s,r()*s);g.lineTo(r()*s,r()*s);g.stroke()}}));
+}
+function spriteFor(t,v){
+  switch(t){case T.EMPTY:return SPR.empty[v&1];case T.DIRT:return SPR.dirt[v&3];case T.STONE:return SPR.stone[v&3];
+    case T.CRYSTAL:return SPR.crystal[v&3];case T.AMBER:return SPR.amber[v%3];case T.RAINBOW:return SPR.rainbow;
+    case T.HARD:return SPR.hard[v&1];case T.MAGMA:return SPR.magma[v&1];case T.BOSS:return SPR.boss;default:return SPR.bedrock}
+}
+/* ---------- audio (own synth, no assets) ---------- */
+let AC=null;
+function beep(freq,dur,type,vol,slide){
+  if(save.muted)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended")AC.resume();
+    const o=AC.createOscillator(),g=AC.createGain();o.type=type||"triangle";o.frequency.value=freq;
+    if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,freq+slide),AC.currentTime+dur);
+    g.gain.setValueAtTime(vol||0.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+dur);
+    o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+dur);}catch(e){}
+}
+const sfx={dig:()=>beep(140+Math.random()*60,.07,"square",.05,-70),
+  pop:()=>{beep(520,.09,"triangle",.09,260);setTimeout(()=>beep(880,.12,"triangle",.07,180),45)},
+  amber:()=>{beep(740,.1,"triangle",.09,240);setTimeout(()=>beep(1180,.16,"triangle",.08,200),60)},
+  hurt:()=>beep(110,.22,"sawtooth",.09,-50),
+  lift:()=>{beep(300,.5,"sine",.08,520)},
+  boss:()=>{beep(90,.4,"sawtooth",.12,-30);setTimeout(()=>beep(660,.3,"triangle",.1,440),160)}};
+$("muteBtn").textContent=save.muted?"🔇":"🔊";
+$("muteBtn").onclick=()=>{save.muted=!save.muted;persist();$("muteBtn").textContent=save.muted?"🔇":"🔊"};
+
+/* ---------- canvas ---------- */
+const cv=$("game"),ctx=cv.getContext("2d",{alpha:false});
+let VW=0,VH=0,DPR=1;
+function resize(){const r=$("stage").getBoundingClientRect();DPR=clamp(window.devicePixelRatio||1,1,2);
+  VW=r.width;VH=r.height;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);}
+window.addEventListener("resize",resize);
+
+/* ---------- particles (pool, no alloc in loop) ---------- */
+const PMAX=256,parts=[];
+for(let i=0;i<PMAX;i++)parts.push({x:0,y:0,vx:0,vy:0,life:0,max:1,size:3,color:"#2de2cc"});
+let pNext=0;
+function burst(x,y,color,n,power){
+  for(let k=0;k<n;k++){const p=parts[pNext];pNext=(pNext+1)%PMAX;
+    const a=Math.random()*Math.PI*2,sp=(40+Math.random()*130)*(power||1);
+    p.x=x;p.y=y;p.vx=Math.cos(a)*sp;p.vy=Math.sin(a)*sp-70;
+    p.max=p.life=0.35+Math.random()*0.4;p.size=2+Math.random()*4;p.color=color;}
+}
+function stepParts(dt){for(const p of parts){if(p.life<=0)continue;p.life-=dt;
+  p.vy+=620*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.life<0)p.life=0}}
+
+/* ---------- game state ---------- */
+let state="menu"; /* menu | dive | end */
+let px,py,face,dirX,dirY,oil,oilMax,hull,hullMax,cargo,cargoMax,cargoKinds,haul,chainType,chainN;
+let digTimer,swing,squash,walkT,camX,camY,shake,deepestRow,diveOre,bossDown,toastT;
+let floaters=[];
+const keys={};
+function stats(){
+  const c=CLASSES[clsKey];
+  return{digMul:c.dig*(1+save.up.drill*0.16),
+    oilMax:100+save.up.lantern*22, oilMul:c.oil,
+    cargoMax:Math.max(4,8+c.cargo+save.up.cargo*2),
+    hullMax:100+save.up.hull*25, light:c.light};
+}
+function dailySeed(){
+  const d=new Date();const day=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+  return hashStr("deepshard-"+day)+save.dives*7919;
+}
+function startDive(){
+  const st=stats();
+  genMine(dailySeed());
+  px=W>>1;py=2;face=1;dirX=0;dirY=1;
+  oilMax=st.oilMax;oil=oilMax;hullMax=st.hullMax;hull=hullMax;
+  cargoMax=st.cargoMax;cargo=0;cargoKinds=[];haul=0;diveOre=0;
+  chainType=0;chainN=0;digTimer=0;swing=0;squash=1;walkT=0;shake=0;
+  deepestRow=py;bossDown=false;floaters=[];
+  camX=px*TILE;camY=py*TILE;
+  state="dive";
+  $("startScreen").classList.add("hidden");$("endScreen").classList.add("hidden");
+  toast("Crystal Field · fill the cargo, watch the lantern");
+  updateHUD();
+}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
+function floater(x,y,text,color){floaters.push({x,y,text,color,life:1.1})}
+
+function endDive(reason){
+  if(state!=="dive")return;
+  state="end";sfx.lift();
+  let lost=0;
+  if(reason==="hull"){lost=Math.round(haul*0.3);haul-=lost}
+  if(clsKey==="engineer")hull=Math.min(hullMax,hull+25);
+  save.ore+=haul;save.dives++;
+  const depthM=Math.max(0,(deepestRow-2)*M_PER_ROW);
+  if(depthM>save.best)save.best=depthM;
+  persist();
+  const titles={lift:"Haul sold!",oil:"Lantern died — lift hauled you home",hull:"Hull cracked — emergency lift!",boss:"MAGMA GATE BROKEN!"};
+  $("endTag").textContent=reason==="boss"?"5,000 m REACHED":"BACK AT THE SURFACE";
+  $("endTitle").textContent=titles[reason]||titles.lift;
+  $("endLine").textContent=reason==="boss"
+    ?"The gate to the Magma Shelf is open. The shared mine just got deeper because of you."
+    :(lost?("You dropped "+lost+" ore of cargo on the way up. The rest is yours.")
+      :"Cargo sold at the surface bin. The mine keeps your tunnels until tomorrow's seed.");
+  $("haulStats").innerHTML=
+    "<div><b>+"+haul+"</b><span>Ore earned</span></div>"+
+    "<div><b>"+save.ore+"</b><span>Ore banked</span></div>"+
+    "<div><b>"+depthM.toLocaleString()+" m</b><span>Deepest this dive</span></div>"+
+    "<div><b>"+save.best.toLocaleString()+" m</b><span>Best dive</span></div>";
+  $("endFoot").textContent="Dive #"+save.dives+" · 🔥 Day "+save.streak+" streak · shared depth "+BASE_DEPTH.toLocaleString()+" m · next layer Magma Shelf 5,000 m";
+  renderUpgrades();
+  $("endScreen").classList.remove("hidden");
+  updateHUD();
+}
+
+/* ---------- upgrades ---------- */
+const UPS=[
+ {key:"drill",name:"⛏ Drill Bit",desc:"+16% dig speed"},
+ {key:"lantern",name:"🏮 Lantern",desc:"+22 oil"},
+ {key:"cargo",name:"💎 Cargo",desc:"+2 slots"},
+ {key:"hull",name:"🛡 Hull",desc:"+25 hull"}];
+const upCost=k=>Math.round(40*Math.pow(1.75,save.up[k]));
+function renderUpgrades(){
+  $("upRow").innerHTML="";
+  for(const u of UPS){
+    const b=document.createElement("button");b.className="up";
+    const cost=upCost(u.key);
+    b.innerHTML="<b>"+u.name+" Lv "+save.up[u.key]+"</b>"+u.desc+"<br>"+cost+" ore";
+    b.disabled=save.ore<cost;
+    b.onclick=()=>{if(save.ore<cost)return;save.ore-=cost;save.up[u.key]++;persist();sfx.pop();renderUpgrades();
+      $("haulStats").children[1].querySelector("b").textContent=save.ore;};
+    $("upRow").appendChild(b);
+  }
+}
+
+/* ---------- digging ---------- */
+function breakTile(x,y){
+  const i=y*W+x,t=grid[i];if(t===T.EMPTY||t===T.BEDROCK)return;
+  grid[i]=T.EMPTY;hp[i]=0;
+  const cx=x*TILE+TILE/2,cy=y*TILE+TILE/2;
+  if(t===T.CRYSTAL||t===T.AMBER||t===T.RAINBOW){
+    const color=t===T.CRYSTAL?"#2de2cc":t===T.AMBER?"#ffb02e":"#ff5fd2";
+    burst(cx,cy,color,t===T.RAINBOW?26:14,t===T.RAINBOW?1.5:1);
+    if(cargo<cargoMax){
+      cargo++;cargoKinds.push(t);
+      if(chainType===t)chainN++;else{chainType=t;chainN=1}
+      const bonus=1+Math.min(1,(chainN-1)*0.1);
+      const val=Math.round(TILE_VAL[t]*bonus);
+      haul+=val;diveOre+=val;
+      floater(cx,cy-14,"+"+val+(chainN>1?"  chain ×"+bonus.toFixed(1):""),color);
+      if(t===T.CRYSTAL)sfx.pop();else sfx.amber();
+      if(cargo>=cargoMax)toast("Cargo full! Ride the RETURN LIFT — or risk it");
+    }else{
+      floater(cx,cy-14,"cargo full!","#ff8a5f");sfx.dig();
+      toast("Cargo full — that crystal stayed in the rock");
+    }
+  }else if(t===T.MAGMA){
+    burst(cx,cy,"#ff6a1a",20,1.3);hurt(14,"Magma burn! Hull −14");
+  }else if(t===T.BOSS){
+    burst(cx,cy,"#ffb02e",30,1.6);shake=10;sfx.boss();
+    if(!bossDown){bossDown=true;toast("The Magma Gate cracks open!");}
+  }else{
+    burst(cx,cy,t===T.HARD?"#9a86c8":"#b98a55",9,0.8);sfx.dig();
+    if(TILE_VAL[t]){haul+=TILE_VAL[t];diveOre+=TILE_VAL[t]}
+    chainType=0;chainN=0;
+  }
+  updateHUD();
+}
+function hurt(n,msg){
+  hull-=n;shake=Math.max(shake,6);sfx.hurt();toast(msg);
+  if(hull<=0){hull=0;updateHUD();endDive("hull")}
+  updateHUD();
+}
+function digAt(x,y){
+  const t=at(x,y);if(t===T.EMPTY||t===T.BEDROCK)return false;
+  const i=y*W+x;hp[i]--;
+  swing=1;squash=0.88;
+  burst(x*TILE+TILE/2,y*TILE+TILE/2,"#d8b98a",4,0.6);
+  if(hp[i]<=0)breakTile(x,y);else sfx.dig();
+  if(CLASSES[clsKey].blast){
+    for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){
+      const nx=x+dx,ny=y+dy,nt=at(nx,ny);
+      if(nt!==T.EMPTY&&nt!==T.BEDROCK&&nt!==T.BOSS){const ni=ny*W+nx;hp[ni]--;if(hp[ni]<=0)breakTile(nx,ny)}
+    }
+  }
+  return true;
+}
+
+/* ---------- simulation (fixed 1/60) ---------- */
+let moveCd=0;
+function tick(dt){
+  if(state!=="dive")return;
+  const st=stats();
+  let dx=0,dy=0;
+  if(keys.left)dx=-1;else if(keys.right)dx=1;
+  else if(keys.up)dy=-1;else if(keys.down)dy=1;
+  if(keys.dig&&dx===0&&dy===0){dx=dirX;dy=dirY}
+  moveCd-=dt;digTimer-=dt;
+  if(dx||dy){
+    dirX=dx;dirY=dy;if(dx)face=dx;
+    const tx=px+dx,ty=py+dy,t=at(tx,ty);
+    if(t===T.EMPTY){
+      if(moveCd<=0){px=tx;py=ty;moveCd=0.13;walkT=1;squash=0.94;
+        oil-=0.05*st.oilMul;if(py>deepestRow)deepestRow=py;}
+    }else if(digTimer<=0){
+      digTimer=0.34/st.digMul;
+      oil-=0.38*st.oilMul;
+      const wasBoss=t===T.BOSS;
+      digAt(tx,ty);
+      if(wasBoss&&at(tx,ty)===T.EMPTY&&bossDown&&py>=BOSS_ROW-2){
+        /* gate tile broken while standing at the gate: dive triumph */
+      }
+      if(bossDown&&py>=BOSS_ROW+2){endDive("boss");return}
+    }
+  }
+  /* gravity feel: fall into empty below when not holding up */
+  if(!keys.up&&at(px,py+1)===T.EMPTY&&py<H-2&&moveCd<=0){
+    py++;moveCd=0.09;walkT=1;if(py>deepestRow)deepestRow=py;
+    if(at(px,py+1)!==T.EMPTY)squash=0.82;
+  }
+  if(py>=BOSS_ROW+2&&bossDown){endDive("boss");return}
+  if(oil<=0){oil=0;updateHUD();endDive("oil");return}
+  swing=Math.max(0,swing-dt*3.2);
+  squash=lerp(squash,1,dt*10);
+  walkT=Math.max(0,walkT-dt*4);
+  shake=Math.max(0,shake-dt*26);
+  stepParts(dt);
+  for(let i=floaters.length-1;i>=0;i--){const f=floaters[i];f.y-=34*dt;f.life-=dt;if(f.life<=0)floaters.splice(i,1)}
+  camX=lerp(camX,px*TILE,1-Math.pow(0.0018,dt));
+  camY=lerp(camY,py*TILE,1-Math.pow(0.0018,dt));
+  updateHUDLight();
+}
+
+/* ---------- HUD ---------- */
+let hudCache={};
+function setText(id,v){if(hudCache[id]!==v){hudCache[id]=v;$(id).textContent=v}}
+function updateHUD(){
+  const st=stats();
+  setText("depthNow",(BASE_DEPTH+Math.max(0,(py-2)*M_PER_ROW)).toLocaleString());
+  setText("diveDepth","dive "+Math.max(0,(py-2)*M_PER_ROW).toLocaleString()+" m");
+  setText("layerName",py>=BOSS_ROW-4?"Magma Gate":"Crystal Field");
+  setText("oilNum",String(Math.ceil(oil)));
+  setText("hullNum",String(Math.ceil(hull)));
+  setText("cargoNum",cargo+"/"+cargoMax);
+  $("oilFill").style.width=clamp(oil/oilMax*100,0,100)+"%";
+  $("hullFill").style.width=clamp(hull/hullMax*100,0,100)+"%";
+  const pips=$("cargoPips");
+  if(pips.children.length!==cargoMax){pips.innerHTML="";for(let i=0;i<cargoMax;i++)pips.appendChild(document.createElement("i"))}
+  for(let i=0;i<cargoMax;i++){const el=pips.children[i];
+    el.className=i<cargo?(cargoKinds[i]===T.AMBER||cargoKinds[i]===T.RAINBOW?"amber":"on"):"";}
+}
+function updateHUDLight(){updateHUD()}
+
+/* ---------- miner drawing (procedural character) ---------- */
+function drawMiner(g,x,y,t){
+  const bob=walkT>0?Math.abs(Math.sin(t*14))*3:Math.sin(t*2.2)*1.2;
+  g.save();g.translate(x,y-bob);g.scale(face*(1/Math.sqrt(squash)),squash);
+  /* legs */
+  const lp=walkT>0?Math.sin(t*14)*7:0;
+  g.fillStyle="#3a2c1c";
+  g.fillRect(-9+lp*0.4,10,7,14);g.fillRect(3-lp*0.4,10,7,14);
+  g.fillStyle="#1d1409";g.fillRect(-11+lp*0.4,22,10,5);g.fillRect(2-lp*0.4,22,10,5);
+  /* body / workwear */
+  const bg=g.createLinearGradient(0,-16,0,14);bg.addColorStop(0,"#c8a06a");bg.addColorStop(1,"#7d5a30");
+  g.fillStyle=bg;g.beginPath();g.roundRect(-11,-16,22,28,7);g.fill();
+  g.fillStyle="#5a3d1e";g.fillRect(-11,4,22,5);
+  g.fillStyle="#ffb02e";g.fillRect(-3,4,6,5);
+  /* backpack + lantern */
+  g.fillStyle="#4a3418";g.beginPath();g.roundRect(-19,-14,9,20,4);g.fill();
+  g.save();g.shadowColor="#ffb02e";g.shadowBlur=18;g.fillStyle="#ffd27a";
+  g.beginPath();g.arc(-15,10,4.5,0,7);g.fill();g.restore();
+  /* head */
+  g.fillStyle="#e8b48c";g.beginPath();g.arc(2,-24,9.5,0,7);g.fill();
+  g.fillStyle="#2a1c10";g.beginPath();g.arc(6,-23,1.7,0,7);g.fill();
+  /* crystal crown helmet */
+  g.fillStyle="#6b4a22";g.beginPath();g.arc(1,-27,10.5,Math.PI,0);g.fill();g.fillRect(-11,-28,24,4);
+  const cg=g.createLinearGradient(0,-52,0,-28);cg.addColorStop(0,"#c8fff4");cg.addColorStop(.5,"#19e3c8");cg.addColorStop(1,"#0a6a5e");
+  g.save();g.shadowColor="#2de2cc";g.shadowBlur=14;g.fillStyle=cg;
+  for(const[ox,h,w]of[[-7,15,4.5],[0,23,6],[7,16,4.5]]){
+    g.beginPath();g.moveTo(ox-w,-30);g.lineTo(ox,-30-h);g.lineTo(ox+w,-30);g.closePath();g.fill();}
+  g.restore();
+  /* arm + pickaxe swing */
+  const swingA=swing>0?Math.sin((1-swing)*Math.PI)*-1.5+0.4:0.35+Math.sin(t*2.2)*0.06;
+  g.save();g.translate(9,-10);g.rotate(swingA);
+  g.strokeStyle="#c8a06a";g.lineWidth=7;g.lineCap="round";
+  g.beginPath();g.moveTo(0,0);g.lineTo(13,7);g.stroke();
+  g.translate(15,8);g.rotate(0.7);
+  g.strokeStyle="#7d5a30";g.lineWidth=4.5;g.beginPath();g.moveTo(0,12);g.lineTo(0,-14);g.stroke();
+  g.strokeStyle="#cfd8e3";g.lineWidth=4;
+  g.beginPath();g.arc(0,-12,15,Math.PI*1.08,Math.PI*1.92);g.stroke();
+  g.restore();
+  g.restore();
+}
+
+/* ---------- render ---------- */
+function render(t){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.fillStyle="#070d14";ctx.fillRect(0,0,VW,VH);
+  if(state==="menu"){ /* menu backdrop: slow pan over a demo mine */
+    if(!grid){genMine(hashStr("deepshard-menu"));camX=(W>>1)*TILE;camY=30*TILE;px=W>>1;py=30;face=1;swing=0;squash=1;walkT=0;shake=0}
+    camY=(30+Math.sin(t*0.12)*14)*TILE;
+  }
+  const shx=shake?(Math.random()-.5)*shake:0, shy=shake?(Math.random()-.5)*shake:0;
+  const ox=Math.round(VW/2-camX-TILE/2+shx), oy=Math.round(VH*0.44-camY-TILE/2+shy);
+  const x0=clamp(Math.floor(-ox/TILE)-1,0,W-1), x1=clamp(Math.ceil((VW-ox)/TILE)+1,0,W-1);
+  const y0=clamp(Math.floor(-oy/TILE)-1,0,H-1), y1=clamp(Math.ceil((VH-oy)/TILE)+1,0,H-1);
+  const radar=state==="dive"&&CLASSES[clsKey].radar;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+    const i=y*W+x,tt=grid[i];
+    ctx.drawImage(spriteFor(tt,variant[i]),ox+x*TILE,oy+y*TILE,TILE+1,TILE+1);
+    if(tt!==T.EMPTY&&tt!==T.BEDROCK&&hp[i]<TILE_HP[tt]){
+      const frac=1-hp[i]/TILE_HP[tt];
+      ctx.drawImage(SPR.crack[clamp(Math.floor(frac*3),0,2)],ox+x*TILE,oy+y*TILE,TILE+1,TILE+1);
+    }
+    if(radar&&(tt===T.AMBER||tt===T.RAINBOW)){
+      const d=Math.hypot(x-px,y-py);
+      if(d<9){ctx.save();ctx.globalAlpha=0.35+0.3*Math.sin(t*5);
+        ctx.fillStyle=tt===T.RAINBOW?"#ff5fd2":"#ffb02e";
+        ctx.beginPath();ctx.arc(ox+x*TILE+TILE/2,oy+y*TILE+TILE/2,5,0,7);ctx.fill();ctx.restore();}
+    }
+  }
+  /* depth markers */
+  ctx.font="700 11px system-ui";ctx.textAlign="left";
+  for(let y=y0;y<=y1;y++){if(y%10===0&&y>0){
+    ctx.fillStyle="rgba(45,226,204,.75)";
+    ctx.fillRect(6,oy+y*TILE,2,TILE);
+    ctx.fillText((BASE_DEPTH+y*M_PER_ROW).toLocaleString()+"m",12,oy+y*TILE+16);}}
+  /* boss weak spot */
+  if(state==="dive"&&py>BOSS_ROW-16&&!bossDown){
+    const wx=(W>>1)+Math.round(Math.sin(t*1.4)*3);
+    ctx.save();ctx.shadowColor="#ffb02e";ctx.shadowBlur=22;ctx.fillStyle="#ffe2b0";
+    ctx.beginPath();ctx.arc(ox+wx*TILE+TILE/2,oy+(BOSS_ROW+1)*TILE+TILE/2,7+Math.sin(t*6)*2,0,7);ctx.fill();ctx.restore();
+  }
+  /* particles */
+  for(const p of parts){if(p.life<=0)continue;
+    ctx.save();ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;
+    ctx.shadowColor=p.color;ctx.shadowBlur=8;
+    ctx.fillRect(ox+p.x-p.size/2,oy+p.y-p.size/2,p.size,p.size);ctx.restore();}
+  /* miner */
+  drawMiner(ctx,ox+px*TILE+TILE/2,oy+py*TILE+TILE/2+4,t);
+  /* lantern darkness */
+  const st=stats();
+  const lx=ox+px*TILE+TILE/2,ly=oy+py*TILE+TILE/2;
+  const oilFrac=state==="dive"?clamp(oil/oilMax,0,1):1;
+  const radius=(150+130*oilFrac)*st.light*(VW<420?0.9:1.1);
+  const grad=ctx.createRadialGradient(lx,ly,radius*0.25,lx,ly,radius*1.9);
+  grad.addColorStop(0,"rgba(255,170,60,0.10)");
+  grad.addColorStop(0.45,"rgba(0,0,0,0.12)");
+  grad.addColorStop(1,"rgba(1,4,8,0.88)");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,VW,VH);
+  /* floaters */
+  ctx.font="900 16px system-ui";ctx.textAlign="center";
+  for(const f of floaters){ctx.save();ctx.globalAlpha=clamp(f.life,0,1);
+    ctx.fillStyle=f.color;ctx.shadowColor=f.color;ctx.shadowBlur=10;
+    ctx.fillText(f.text,ox+f.x,oy+f.y);ctx.restore();}
+}
+
+/* ---------- main loop: fixed timestep ---------- */
+let lastTs=0,acc=0,fpsN=0,fpsT=0;
+function frame(ts){
+  requestAnimationFrame(frame);
+  if(!lastTs)lastTs=ts;
+  let ft=(ts-lastTs)/1000;lastTs=ts;
+  if(ft>0.25)ft=0.25;
+  acc+=ft;
+  const STEP=1/60;let guard=0;
+  while(acc>=STEP&&guard<16){tick(STEP);acc-=STEP;guard++}
+  if(guard>=16)acc=0;
+  render(ts/1000);
+  fpsN++;fpsT+=ft;
+  if(fpsT>=0.5){$("fps").textContent=Math.round(fpsN/fpsT)+" fps";fpsN=0;fpsT=0}
+}
+document.addEventListener("visibilitychange",()=>{lastTs=0;acc=0});
+
+/* ---------- input ---------- */
+function bindHold(el,key){
+  const on=e=>{e.preventDefault();keys[key]=true;el.classList.add("held")};
+  const off=e=>{keys[key]=false;el.classList.remove("held")};
+  el.addEventListener("pointerdown",on);
+  el.addEventListener("pointerup",off);
+  el.addEventListener("pointercancel",off);
+  el.addEventListener("pointerleave",off);
+  el.addEventListener("contextmenu",e=>e.preventDefault());
+}
+bindHold($("btnUp"),"up");bindHold($("btnDown"),"down");
+bindHold($("btnLeft"),"left");bindHold($("btnRight"),"right");
+bindHold($("btnDig"),"dig");
+$("btnLift").addEventListener("click",()=>{if(state==="dive")endDive("lift")});
+const KEYMAP={ArrowUp:"up",KeyW:"up",ArrowDown:"down",KeyS:"down",ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right",Space:"dig"};
+window.addEventListener("keydown",e=>{
+  const k=KEYMAP[e.code];if(k){keys[k]=true;e.preventDefault()}
+  if(e.code==="KeyR"&&state==="dive")endDive("lift");
+  if(e.code==="Enter"&&state!=="dive")startDive();
+});
+window.addEventListener("keyup",e=>{const k=KEYMAP[e.code];if(k)keys[k]=false});
+
+/* ---------- class select + buttons ---------- */
+function renderClasses(){
+  const row=$("classRow");row.innerHTML="";
+  for(const key of Object.keys(CLASSES)){
+    const c=CLASSES[key],d=document.createElement("div");
+    d.className="cls"+(key===clsKey?" sel":"");
+    d.innerHTML='<img src="'+c.img+'" alt="'+c.name+'"><b>'+c.name+"</b>";
+    d.onclick=()=>{clsKey=key;save.cls=key;persist();renderClasses();sfx.pop()};
+    row.appendChild(d);
+  }
+  $("classDesc").textContent=CLASSES[clsKey].desc;
+  $("saveLine").textContent=save.dives
+    ?("Dives "+save.dives+" · best "+save.best.toLocaleString()+" m · "+save.ore+" ore banked · 🔥 Day "+save.streak)
+    :"First dive? The mine is seeded fresh every day — same tunnels for every miner today.";
+}
+$("btnStart").onclick=startDive;
+$("btnAgain").onclick=startDive;
+$("btnHome").onclick=()=>{state="menu";grid=null;$("endScreen").classList.add("hidden");
+  $("startScreen").classList.remove("hidden");renderClasses()};
+
+/* ---------- boot ---------- */
+buildSprites();resize();renderClasses();
+oil=oilMax=100;hull=hullMax=100;cargo=0;cargoMax=8;cargoKinds=[];py=2;
+updateHUD();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
