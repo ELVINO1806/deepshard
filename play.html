@@ -312,6 +312,13 @@ const PAL={
   boss:["#6e3413","#4d220c","#2e1306","#170902"],
   bedrock:["#2c3038","#1e222a","#12151b","#07090d"]
 };
+/* painterly assets (own generated art, see ASSETS-play.md) */
+const ART={};
+for(const n of["miner","crystal","tile-rock","tile-floor"]){
+  const im=new Image();
+  im.onload=()=>{ART[n]=im;if(n!=="miner"&&typeof SPR!=="undefined")buildSprites()};
+  im.src="img/play/"+n+".webp";
+}
 function buildSprites(){
   SPR.empty=[0,1,2].map(v=>makeSprite((g,s)=>{
     const r=mulberry32(100+v);
@@ -360,6 +367,45 @@ function buildSprites(){
   SPR.glowAmber=makeSprite((g,s)=>{const gr=g.createRadialGradient(s/2,s/2,2,s/2,s/2,s/2);
     gr.addColorStop(0,"rgba(255,214,140,.6)");gr.addColorStop(.4,"rgba(255,166,32,.22)");gr.addColorStop(1,"rgba(255,166,32,0)");
     g.fillStyle=gr;g.fillRect(0,0,s,s)});
+  /* painterly tile set overrides procedural blocks once art loads */
+  if(ART["tile-rock"]){
+    const rock=ART["tile-rock"],floor=ART["tile-floor"],crys=ART.crystal;
+    const base=(tint,flip)=>makeSprite((g,s)=>{
+      g.save();if(flip){g.translate(s,0);g.scale(-1,1)}
+      g.drawImage(rock,0,0,s,s);g.restore();
+      if(tint){g.fillStyle=tint;g.fillRect(0,0,s,s)}
+      g.strokeStyle="rgba(0,0,0,.55)";g.lineWidth=5;g.strokeRect(0,0,s,s);
+      g.fillStyle="rgba(255,230,190,.14)";g.fillRect(3,3,s-6,3)});
+    const withCrys=(tint,flip,hue,scale)=>makeSprite((g,s)=>{
+      g.save();if(flip){g.translate(s,0);g.scale(-1,1)}
+      g.drawImage(rock,0,0,s,s);g.restore();
+      if(tint){g.fillStyle=tint;g.fillRect(0,0,s,s)}
+      if(crys){g.save();try{g.filter=hue||"none"}catch(e){}
+        const cw=s*(scale||0.94),ch=cw*crys.height/crys.width;
+        g.shadowColor=hue?"rgba(255,166,32,.95)":"rgba(45,226,204,.95)";g.shadowBlur=15;
+        g.drawImage(crys,(s-cw)/2,s-ch+5,cw,ch);g.restore();}});
+    if(floor)SPR.empty=[0,1,2].map(v=>makeSprite((g,s)=>{
+      g.save();if(v===1){g.translate(s,0);g.scale(-1,1)}
+      if(v===2){g.translate(0,s);g.scale(1,-1)}
+      g.save();try{g.filter="brightness(.66) saturate(.88)"}catch(e){}
+      g.drawImage(floor,0,0,s,s);g.restore();g.restore();
+      g.fillStyle="rgba(24,12,2,.34)";g.fillRect(0,0,s,s);
+      g.strokeStyle="rgba(0,0,0,.5)";g.lineWidth=5;g.strokeRect(0,0,s,s)}));
+    SPR.dirt=[base("rgba(96,54,16,.20)",0),base("rgba(62,36,10,.30)",1),
+      base("rgba(120,72,22,.12)",1),base("rgba(42,26,8,.36)",0)];
+    SPR.stone=[base("rgba(72,96,128,.36)",0),base("rgba(52,72,104,.44)",1),
+      base("rgba(90,110,140,.28)",1),base("rgba(40,56,84,.5)",0)];
+    SPR.hard=[base("rgba(96,64,150,.4)",0),base("rgba(76,48,128,.48)",1)];
+    SPR.bedrock=base("rgba(8,12,20,.55)",0);
+    SPR.magma=[base("rgba(190,52,6,.4)",0),base("rgba(160,36,4,.5)",1)];
+    SPR.crystal=[withCrys(null,0,null,1.04),withCrys("rgba(30,20,8,.18)",1,null,.86),
+      withCrys(null,1,null,1.1),withCrys("rgba(16,40,44,.2)",0,null,.8)];
+    SPR.amber=[withCrys(null,0,"hue-rotate(-135deg) saturate(1.25)",.9),
+      withCrys("rgba(30,20,8,.18)",1,"hue-rotate(-135deg) saturate(1.25)",.82),
+      withCrys(null,1,"hue-rotate(-135deg) saturate(1.25)",.98)];
+    SPR.rainbow=withCrys("rgba(70,30,90,.3)",0,"hue-rotate(105deg) saturate(1.3)",1.05);
+    SPR.boss=withCrys("rgba(150,60,8,.34)",0,"hue-rotate(-135deg) saturate(1.3)",1.08);
+  }
 }
 function spriteFor(t,v){
   switch(t){case T.EMPTY:return SPR.empty[v&1];case T.DIRT:return SPR.dirt[v&3];case T.STONE:return SPR.stone[v&3];
@@ -611,6 +657,18 @@ function updateHUDLight(){updateHUD()}
 
 /* ---------- miner drawing (procedural character) ---------- */
 function drawMiner(g,x,y,t){
+  if(ART.miner){
+    const im=ART.miner,bob=walkT>0?Math.abs(Math.sin(t*14))*4:Math.sin(t*2.2)*1.6;
+    const h=TILE*2.42,w=h*im.width/im.height;
+    g.save();g.translate(x,y+TILE/2+8-bob);
+    g.fillStyle="rgba(0,0,0,.45)";g.beginPath();
+    g.ellipse(0,2,w*0.34,7,0,0,7);g.fill();
+    g.scale(face*(1/Math.sqrt(squash)),squash);
+    if(swing>0)g.rotate(-Math.sin((1-swing)*Math.PI)*0.14);
+    g.shadowColor="rgba(255,166,32,.55)";g.shadowBlur=18;
+    g.drawImage(im,-w/2,-h,w,h);
+    g.restore();return;
+  }
   /* Detailed side-profile miner, ~1.7 tiles tall like the mockup:
      crystal crown, spiky hair, tan jacket, backpack, lit lantern,
      belt pouches, big pickaxe. Origin = tile centre. */
