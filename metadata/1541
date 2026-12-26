@@ -1,0 +1,46 @@
+{
+  "name": "RainbowGrand Dawnbringer · Miner #1541",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Claim daily, level up, and dig the shared mine together.",
+  "image": "https://deepshard.app/images/1541.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Lantern Keeper"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Rainbow Core"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Goggle Helm"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Engineer Rig"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Pickaxe"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "Teal Shard"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Firefly Gold"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "A"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1532,
+      "display_type": "number",
+      "max_value": 1546
+    }
+  ]
+}
