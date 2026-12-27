@@ -48,3 +48,5 @@ Holders receive SHARD points, levels, and Founder Miner status. No token, airdro
 Builder: Elvino
 Telegram: https://t.me/ELVINO1806
 X: https://x.com/geordiomint
+
+Player counting: Vercel Web Analytics (free Hobby).
