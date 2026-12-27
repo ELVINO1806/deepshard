@@ -1,0 +1,46 @@
+{
+  "name": "MapElder Chartkeeper \u00b7 Miner #1594",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Claim daily, level up, and dig the shared mine together.",
+  "image": "https://deepshard.app/images/1594.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Driller"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Clay Belt"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Goggle Helm"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Padded Expedition Suit"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Map Scroll & Compass"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "None"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Lantern Warm"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "C"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1599,
+      "display_type": "number",
+      "max_value": 1604
+    }
+  ]
+}
