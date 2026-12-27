@@ -1,0 +1,46 @@
+{
+  "name": "MapMajor Powderhand \u00b7 Miner #1562",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Claim daily, level up, and dig the shared mine together.",
+  "image": "https://deepshard.app/images/1562.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Cartographer"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Topsoil"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Standard Helmet"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Padded Expedition Suit"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Map Scroll & Compass"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "Amber Shard"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Ember Orange"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "C"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1567,
+      "display_type": "number",
+      "max_value": 1587
+    }
+  ]
+}
