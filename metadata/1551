@@ -1,0 +1,46 @@
+{
+  "name": "TealElder Fusekeeper \u00b7 Miner #1551",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Claim daily, level up, and dig the shared mine together.",
+  "image": "https://deepshard.app/images/1551.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Engineer"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Topsoil"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Bandana"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Padded Expedition Suit"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Wrench"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "Teal Shard"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Firefly Gold"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "C"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1571,
+      "display_type": "number",
+      "max_value": 1587
+    }
+  ]
+}

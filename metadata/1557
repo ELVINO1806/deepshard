@@ -1,0 +1,46 @@
+{
+  "name": "PrismElder Beacon \u00b7 Miner #1557",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Claim daily, level up, and dig the shared mine together.",
+  "image": "https://deepshard.app/images/1557.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Cartographer"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Old Tunnels"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Standard Helmet"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Crystalweave Coat"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Detonator Kit"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "None"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Prism Glow"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "B"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1552,
+      "display_type": "number",
+      "max_value": 1587
+    }
+  ]
+}
