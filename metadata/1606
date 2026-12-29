@@ -1,0 +1,46 @@
+{
+  "name": "FounderMajor Blastborn · Miner #1606",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Claim daily, level up, and dig the shared mine together.",
+  "image": "https://deepshard.app/images/1606.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Blaster"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Old Tunnels"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Bandana"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Founder's Ember Gear"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Pickaxe"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "Amber Shard"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Firefly Gold"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "B"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1614,
+      "display_type": "number",
+      "max_value": 1659
+    }
+  ]
+}

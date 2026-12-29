@@ -1,0 +1,46 @@
+{
+  "name": "LanternTrue Flamekeeper · Miner #1608",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Claim daily, level up, and dig the shared mine together.",
+  "image": "https://deepshard.app/images/1608.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Lantern Keeper"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Topsoil"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Lantern Halo Helm"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Padded Expedition Suit"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Pickaxe"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "None"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Firefly Gold"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "B"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1623,
+      "display_type": "number",
+      "max_value": 1659
+    }
+  ]
+}
