@@ -1,0 +1,46 @@
+{
+  "name": "RainbowMajor Stranger · Miner #1655",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Claim daily, level up, and dig the shared mine together.",
+  "image": "https://deepshard.app/images/1655.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Blaster"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Clay Belt"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Standard Helmet"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Canvas Workwear"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Drill Gauntlets"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "Rainbow Shard"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Prism Glow"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "A"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1607,
+      "display_type": "number",
+      "max_value": 1659
+    }
+  ]
+}
