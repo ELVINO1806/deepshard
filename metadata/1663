@@ -1,0 +1,46 @@
+{
+  "name": "LanternGrand Piercer \u00b7 Miner #1663",
+  "description": "A DeepShard miner of The First Descent. Free-minted by an Agent ID holder on BNB Smart Chain. Claim daily, level up, and dig the shared mine together.",
+  "image": "https://deepshard.app/images/1663.webp",
+  "external_url": "https://deepshard.app",
+  "attributes": [
+    {
+      "trait_type": "Class",
+      "value": "Driller"
+    },
+    {
+      "trait_type": "Depth Layer",
+      "value": "Topsoil"
+    },
+    {
+      "trait_type": "Headgear",
+      "value": "Lantern Halo Helm"
+    },
+    {
+      "trait_type": "Gear",
+      "value": "Padded Expedition Suit"
+    },
+    {
+      "trait_type": "Tool",
+      "value": "Detonator Kit"
+    },
+    {
+      "trait_type": "Crystal Companion",
+      "value": "Amber Shard"
+    },
+    {
+      "trait_type": "Light Aura",
+      "value": "Lantern Warm"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "B"
+    },
+    {
+      "trait_type": "Rarity Rank",
+      "value": 1662,
+      "display_type": "number",
+      "max_value": 1668
+    }
+  ]
+}
