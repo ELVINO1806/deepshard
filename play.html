@@ -659,6 +659,32 @@ function burst(x,y,color,n,power){
 function stepParts(dt){for(const p of parts){if(p.life<=0)continue;p.life-=dt;
   p.vy+=620*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.life<0)p.life=0}}
 
+/* ---------- juice stack (30 Dec upgrade) ----------
+   flash tile, trauma shake, hitstop, pick trail, ore fly-to-cargo,
+   cave weather motes. All pooled, zero alloc in loop. */
+const REDUCED=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+let trauma=0,hitstop=0;
+function addTrauma(n){trauma=clamp(trauma+n*(REDUCED?0.25:1),0,1)}
+const flashes=[];for(let i=0;i<24;i++)flashes.push({x:0,y:0,life:0,max:.09,color:"#fff"});
+let flashNext=0;
+function flashTile(x,y,color){const f=flashes[flashNext];flashNext=(flashNext+1)%flashes.length;
+  f.x=x;f.y=y;f.color=color||"#ffffff";f.max=f.life=0.09}
+const flyers=[];for(let i=0;i<20;i++)flyers.push({x:0,y:0,t:9,color:"#2de2cc"});
+let flyNext=0;
+function flyOre(x,y,color){const f=flyers[flyNext];flyNext=(flyNext+1)%flyers.length;
+  f.x=x;f.y=y;f.t=0;f.color=color}
+const trail=[];for(let i=0;i<16;i++)trail.push({x:0,y:0,life:0,face:1});
+let trailNext=0,trailT=0;
+const motes=[];for(let i=0;i<36;i++)motes.push({x:Math.random(),y:Math.random(),s:.4+Math.random()*.9,ph:Math.random()*7});
+function stepJuice(dt){
+  trauma=Math.max(0,trauma-1.5*dt);
+  for(const f of flashes)if(f.life>0)f.life-=dt;
+  for(const f of flyers)if(f.t<1)f.t=Math.min(1,f.t+dt/0.55);
+  for(const tr of trail)if(tr.life>0)tr.life-=dt;
+  for(const m of motes){m.y-=dt*0.012*m.s;m.x+=Math.sin(m.ph)*dt*0.006;
+    if(m.y<-0.02){m.y=1.02;m.x=Math.random()}}
+}
+
 /* ---------- game state ---------- */
 let state="menu"; /* menu | dive | end */
 let demoFreeze=false;
@@ -683,7 +709,7 @@ function startDive(){
   px=W>>1;py=2;face=1;dirX=0;dirY=1;
   oilMax=st.oilMax;oil=oilMax;hullMax=st.hullMax;hull=hullMax;
   cargoMax=st.cargoMax;cargo=0;cargoKinds=[];haul=0;diveOre=0;
-  chainType=0;chainN=0;digTimer=0;swing=0;squash=1;walkT=0;shake=0;
+  chainType=0;chainN=0;digTimer=0;swing=0;squash=1;walkT=0;shake=0;trauma=0;hitstop=0;
   deepestRow=py;bossDown=false;floaters=[];
   camX=px*TILE;camY=py*TILE;
   state="dive";
@@ -753,12 +779,14 @@ function breakTile(x,y){
   if(t===T.CRYSTAL||t===T.AMBER||t===T.RAINBOW){
     const color=t===T.CRYSTAL?"#2de2cc":t===T.AMBER?"#ffb02e":"#ff5fd2";
     burst(cx,cy,color,t===T.RAINBOW?26:14,t===T.RAINBOW?1.5:1);
+    flashTile(x,y,t===T.CRYSTAL?"#d8fff6":"#ffe9bb");
+    if(t!==T.CRYSTAL){hitstop=Math.max(hitstop,0.08);addTrauma(0.28)}
     if(cargo<cargoMax){
       cargo++;cargoKinds.push(t);
       if(chainType===t)chainN++;else{chainType=t;chainN=1}
       const bonus=1+Math.min(1,(chainN-1)*0.1);
       const val=Math.round(TILE_VAL[t]*bonus);
-      haul+=val;diveOre+=val;
+      haul+=val;diveOre+=val;flyOre(cx,cy,color);
       floater(cx,cy-14,"+"+val+(chainN>1?"  chain ×"+bonus.toFixed(1):""),color);
       if(t===T.CRYSTAL)sfx.pop();else sfx.amber();
       if(cargo>=cargoMax)toast("Cargo full! Ride the RETURN LIFT — or risk it");
@@ -767,19 +795,19 @@ function breakTile(x,y){
       toast("Cargo full — that crystal stayed in the rock");
     }
   }else if(t===T.MAGMA){
-    burst(cx,cy,"#ff6a1a",20,1.3);hurt(14,"Magma burn! Hull −14");
+    burst(cx,cy,"#ff6a1a",20,1.3);flashTile(x,y,"#ffb02e");addTrauma(0.45);hurt(14,"Magma burn! Hull −14");
   }else if(t===T.BOSS){
-    burst(cx,cy,"#ffb02e",30,1.6);shake=10;sfx.boss();
+    burst(cx,cy,"#ffb02e",30,1.6);shake=10;addTrauma(0.85);hitstop=Math.max(hitstop,0.08);flashTile(x,y,"#fff3d6");sfx.boss();
     if(!bossDown){bossDown=true;toast("The Magma Gate cracks open!");}
   }else{
-    burst(cx,cy,t===T.HARD?"#9a86c8":"#b98a55",9,0.8);sfx.dig();
+    burst(cx,cy,t===T.HARD?"#9a86c8":"#b98a55",9,0.8);flashTile(x,y,"#ffffff");sfx.dig();
     if(TILE_VAL[t]){haul+=TILE_VAL[t];diveOre+=TILE_VAL[t]}
     chainType=0;chainN=0;
   }
   updateHUD();
 }
 function hurt(n,msg){
-  hull-=n;shake=Math.max(shake,6);sfx.hurt();toast(msg);
+  hull-=n;shake=Math.max(shake,6);addTrauma(0.5);sfx.hurt();toast(msg);
   if(hull<=0){hull=0;updateHUD();endDive("hull")}
   updateHUD();
 }
@@ -787,7 +815,10 @@ function digAt(x,y){
   const t=at(x,y);if(t===T.EMPTY||t===T.BEDROCK)return false;
   const i=y*W+x;hp[i]--;
   swing=1;squash=0.88;
-  burst(x*TILE+TILE/2,y*TILE+TILE/2,"#d8b98a",4,0.6);
+  flashTile(x,y,t===T.BOSS?"#ffe2b0":"#ffffff");
+  addTrauma(t===T.BOSS?0.5:t===T.HARD?0.22:0.15);
+  if(t===T.BOSS&&hp[i]>0)hitstop=Math.max(hitstop,0.05);
+  burst(x*TILE+TILE/2,y*TILE+TILE/2,t===T.BOSS?"#ffb02e":"#d8b98a",t===T.BOSS?12:5,t===T.BOSS?1.1:0.6);
   if(hp[i]<=0)breakTile(x,y);else sfx.dig();
   if(CLASSES[clsKey].blast){
     for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){
@@ -833,6 +864,10 @@ function tick(dt){
   }
   if(py>=BOSS_ROW+2&&bossDown){endDive("boss");return}
   if(oil<=0){oil=0;updateHUD();endDive("oil");return}
+  stepJuice(dt);
+  trailT-=dt;
+  if(swing>0.15&&trailT<=0){trailT=0.028;const tr=trail[trailNext];trailNext=(trailNext+1)%trail.length;
+    tr.x=px*TILE+TILE/2+face*TILE*0.72;tr.y=py*TILE+TILE*0.28-(1-swing)*TILE*0.5;tr.life=0.16;tr.face=face}
   swing=Math.max(0,swing-dt*3.2);
   squash=lerp(squash,1,dt*10);
   walkT=Math.max(0,walkT-dt*4);
@@ -1184,7 +1219,8 @@ function render(t){
     if(!grid){genMine(hashStr("deepshard-menu"));camX=(W>>1)*TILE;camY=30*TILE;px=W>>1;py=30;face=1;swing=0;squash=1;walkT=0;shake=0}
     camY=(30+Math.sin(t*0.12)*14)*TILE;
   }
-  const shx=shake?(Math.random()-.5)*shake:0, shy=shake?(Math.random()-.5)*shake:0;
+  const amp=Math.max(shake*0.5,trauma*trauma*9);
+  const shx=amp?(Math.random()-.5)*2*amp:0, shy=amp?(Math.random()-.5)*2*amp:0;
   const ox=Math.round(VW/2-camX-TILE/2+shx), oy=Math.round(VH*0.44-camY-TILE/2+shy);
   const x0=clamp(Math.floor(-ox/TILE)-1,0,W-1), x1=clamp(Math.ceil((VW-ox)/TILE)+1,0,W-1);
   const y0=clamp(Math.floor(-oy/TILE)-1,0,H-1), y1=clamp(Math.ceil((VH-oy)/TILE)+1,0,H-1);
@@ -1195,6 +1231,15 @@ function render(t){
     if(tt!==T.EMPTY&&tt!==T.BEDROCK&&hp[i]<TILE_HP[tt]){
       const frac=1-hp[i]/TILE_HP[tt];
       ctx.drawImage(SPR.crack[clamp(Math.floor(frac*3),0,2)],ox+x*TILE,oy+y*TILE,TILE+1,TILE+1);
+    }
+    if(tt===T.BOSS&&hp[i]<TILE_HP[tt]){
+      const dmg=1-hp[i]/TILE_HP[tt],stage=dmg<0.34?0:dmg<0.67?1:2;
+      ctx.drawImage(SPR.crack[stage],ox+x*TILE-3,oy+y*TILE-3,TILE+7,TILE+7);
+      ctx.save();ctx.globalCompositeOperation="lighter";
+      ctx.globalAlpha=0.10+dmg*0.30+0.05*Math.sin(t*7+x);
+      const bgs=TILE*(1.6+dmg*1.4);
+      ctx.drawImage(SPR.glowAmber,ox+x*TILE+TILE/2-bgs/2,oy+y*TILE+TILE/2-bgs/2,bgs,bgs);
+      ctx.restore();
     }
     if(radar&&(tt===T.AMBER||tt===T.RAINBOW)){
       const d=Math.hypot(x-px,y-py);
@@ -1239,18 +1284,60 @@ function render(t){
     ctx.save();ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;
     ctx.shadowColor=p.color;ctx.shadowBlur=8;
     ctx.fillRect(ox+p.x-p.size/2,oy+p.y-p.size/2,p.size,p.size);ctx.restore();}
+  /* tile flash (juice) */
+  for(const f of flashes){if(f.life<=0)continue;
+    ctx.save();ctx.globalCompositeOperation="lighter";
+    ctx.globalAlpha=clamp(f.life/f.max,0,1)*0.75;ctx.fillStyle=f.color;
+    ctx.fillRect(ox+f.x*TILE+2,oy+f.y*TILE+2,TILE-3,TILE-3);ctx.restore();}
+  /* pick trail */
+  for(const tr of trail){if(tr.life<=0)continue;
+    ctx.save();ctx.globalCompositeOperation="lighter";
+    ctx.globalAlpha=clamp(tr.life/0.16,0,1)*0.4;ctx.strokeStyle="#ffe2b0";
+    ctx.lineWidth=5;ctx.lineCap="round";
+    ctx.beginPath();ctx.arc(ox+tr.x,oy+tr.y,TILE*0.42,tr.face>0?-1.1:Math.PI-0.6,tr.face>0?0.5:Math.PI+1.1);ctx.stroke();
+    ctx.restore();}
   /* miner */
   drawMiner(ctx,ox+px*TILE+TILE/2,oy+py*TILE+TILE/2+4,t);
+  /* ore fly-to-cargo (screen-space target = cargo HUD) */
+  for(const f of flyers){if(f.t>=1)continue;
+    const e=f.t*f.t*(3-2*f.t);
+    const sx=ox+f.x,sy=oy+f.y,tx2=86,ty2=118;
+    const fx=lerp(sx,tx2,e),fy=lerp(sy,ty2,e)-Math.sin(e*Math.PI)*70;
+    ctx.save();ctx.globalCompositeOperation="lighter";
+    ctx.shadowColor=f.color;ctx.shadowBlur=14;ctx.fillStyle=f.color;
+    const sz=9-4*e;
+    ctx.beginPath();ctx.moveTo(fx,fy-sz);ctx.lineTo(fx+sz*0.7,fy);
+    ctx.lineTo(fx,fy+sz);ctx.lineTo(fx-sz*0.7,fy);ctx.closePath();ctx.fill();
+    ctx.restore();}
+  /* cave weather motes: teal spores shallow, orange embers deep */
+  if(state==="dive"){
+    const deep=clamp(py/H,0,1);
+    ctx.save();ctx.globalCompositeOperation="lighter";
+    ctx.fillStyle=deep>0.72?"#ff8a3c":"#5ff2dd";
+    for(const m of motes){
+      ctx.globalAlpha=0.10+0.12*Math.abs(Math.sin(t*m.s+m.ph));
+      ctx.beginPath();ctx.arc(m.x*VW,m.y*VH,1.6*m.s,0,7);ctx.fill();}
+    ctx.restore();
+  }
+  /* palette tint per layer: crystal teal -> deep violet -> magma orange */
+  if(state==="dive"||state==="menu"){
+    const df=clamp((py||30)/H,0,1);
+    const tint=df<0.55?"rgba(20,120,130,0.10)":df<0.8?"rgba(70,40,130,0.12)":"rgba(160,50,10,0.14)";
+    ctx.save();ctx.globalCompositeOperation="overlay";ctx.fillStyle=tint;
+    ctx.fillRect(0,0,VW,VH);ctx.restore();
+  }
   /* lantern light: warm pool at the miner, cave darkness at the edges */
   const st=stats();
   const lx=ox+px*TILE+TILE/2,ly=oy+py*TILE+TILE/2;
   const oilFrac=state==="dive"?clamp(oil/oilMax,0,1):1;
-  const flick=1+Math.sin(t*11.3)*0.012+Math.sin(t*23.7)*0.008;
-  const radius=(138+112*oilFrac)*st.light*(VW<420?0.94:1.12)*flick;
+  const lowOil=state==="dive"&&oilFrac<0.28;
+  const flickAmp=lowOil?0.075:0.012;
+  const flick=1+Math.sin(t*11.3)*flickAmp+Math.sin(t*23.7)*flickAmp*0.7+(lowOil&&Math.sin(t*2.1)>0.86?-0.16:0);
+  const radius=(118+132*oilFrac)*st.light*(VW<420?0.94:1.12)*flick;
   let grad=ctx.createRadialGradient(lx,ly,10,lx,ly,radius*1.75);
   grad.addColorStop(0,"rgba(255,182,84,0.16)");
   grad.addColorStop(0.34,"rgba(255,150,60,0.045)");
-  grad.addColorStop(0.52,"rgba(2,6,10,0.42)");
+  grad.addColorStop(0.52,lowOil?"rgba(2,6,10,0.62)":"rgba(2,6,10,0.42)");
   grad.addColorStop(0.78,"rgba(1,4,8,0.82)");
   grad.addColorStop(1,"rgba(0,2,5,0.97)");
   ctx.fillStyle=grad;ctx.fillRect(0,0,VW,VH);
@@ -1276,6 +1363,7 @@ function frame(ts){
   if(!lastTs)lastTs=ts;
   let ft=(ts-lastTs)/1000;lastTs=ts;
   if(ft>0.25)ft=0.25;
+  if(hitstop>0){hitstop-=ft;render(ts/1000);return}
   acc+=ft;
   const STEP=1/60;let guard=0;
   while(acc>=STEP&&guard<16){tick(STEP);acc-=STEP;guard++}
