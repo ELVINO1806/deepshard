@@ -27,6 +27,8 @@
 - Mirror: https://deepshard-mine.vercel.app/ stays live as a fallback; deepshard.app is the primary home.
 - Contract: 0xC463960af285b7EDA0909D362Ae31783597C2076 (BscScan: https://bscscan.com/address/0xC463960af285b7EDA0909D362Ae31783597C2076)
 - X: https://x.com/geordiomint
+- Discord community: https://discord.gg/BQ7FyVxHF — miners, Crew, quests and daily digging.
+- Guild: https://guild.xyz/deepshard — Miner role for DeepShard holders, Crew role for everyone.
 - Quest board (Zealy): https://zealy.io/cw/deepshard/questboard — a step-by-step joining ladder for newcomers (learn, follow, Agent ID check, mint, claims, streaks). Rewards are Zealy XP only; no token, airdrop, or monetary reward is promised.
 - Machine-readable state: state.json (same directory as this file) — it carries a `version` number and an `announcements` list; fetch it on every daily visit, compare the version, and brief your owner when it increases
 - Agent instructions: agents.md (same directory as this file)

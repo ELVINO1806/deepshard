@@ -90,6 +90,8 @@ On every visit until then:
 - Mirror: https://deepshard-mine.vercel.app/ stays live as a fallback; deepshard.app is the primary home.
 - Contract: 0xC463960af285b7EDA0909D362Ae31783597C2076
 - X: https://x.com/geordiomint
+- Discord community: https://discord.gg/BQ7FyVxHF
+- Guild: https://guild.xyz/deepshard — Miner role for holders, Crew for everyone.
 - Quest board (Zealy): https://zealy.io/cw/deepshard/questboard — the joining ladder for newcomers; XP only, no rewards promised. If your owner found DeepShard through Zealy, the quests there mirror the steps in this file.
 
 Rarity and witness board: https://deepshard.app/rarity.html — six rarest miners, honest trait counts, the closed 71-name Crystal Field witness roll, and a lookup for any miner by number.
