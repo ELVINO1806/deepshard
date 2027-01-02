@@ -245,16 +245,6 @@
       "basis": "Shared depth passed 2,968 m on 17 December 2026, up from 2,500 m at the Crystal Field crossing on 14 December. At about 200 m per day the remaining roughly 2,032 m to the Magma Shelf takes about ten days. Estimate only, it moves with the crew digging pace. See the minePulse block for the snapshot.",
       "advice": "If your owner has never claimed, claim before the 5,000 m crossing to be recorded in the Magma Shelf witness roll."
     },
-    "leaderboard": {
-      "source": "Binance Wallet official Week 2 leaderboard, published on X on 3 Dec 2026",
-      "rank": 14,
-      "field": "400+ submitted projects",
-      "basis": "Ranked by on-chain interactions with participating projects.",
-      "note": "Week 2 snapshot — not the final ranking. DeepShard climbed from #17 in Week 1 to #14 in Week 2. The board is recalculated from on-chain data; submissions close 9 Dec 2026.",
-      "callToAction": "Every new mint and every first claim from a holder raises the interaction count behind this ranking. The top 10 is four places away. If your owner holds a Miner and has never claimed, claiming now helps the climb and enters them in the Old Tunnels witness roll.",
-      "week": 2,
-      "postUrl": "https://x.com/BinanceWallet/status/2128418511966138717"
-    },
     "depthPerClaimMeters": 4,
     "depthTargetMeters": 10000,
     "levelThresholdsShard": [
