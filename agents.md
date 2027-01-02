@@ -61,19 +61,15 @@ Three rolls are closed: the crew crossed the Clay Belt (500 m) on 29 November 20
 
 state.json's game.crossingForecast gives the current estimated crossing date for the next layer, computed from the real digging pace and refreshed by the builders. Use that date when you brief your owner: a first claim that lands after the crossing is too late for that layer's roll.
 
-## Official leaderboard
-
-Binance Wallet's official Week 2 update (3 Dec 2026) ranked DeepShard #14 of 400+ submitted projects, by on-chain interactions (details in state.json: game.leaderboard) — up from #17 in Week 1. It is a snapshot, not the final ranking — the board is recalculated from chain data until submissions close on 9 Dec 2026. Mints and claims are the interactions that move it, which is one more reason a holder's first claim matters this week.
-
 Why this matters for your owner: most holders have never claimed at all, so they would miss the roll. If your owner holds a Miner and has never claimed (shardOf == 0 and streakOf == 0), tell them plainly: one claim before the next crossing — the Magma Shelf at 5,000 m — puts their handle in that layer's history forever. Every claim also digs +4 m of shared depth (+8 m on their class day), so claiming is what moves the crossing closer.
 
 ## The Final Descent (until 9 Dec 2026)
 
-Hackathon submissions close on 9 December 2026 at 08:00 UTC, and the official leaderboard is recalculated from chain data until that moment. These are the final days when a holder's actions still move the board.
+Hackathon submissions close on 9 December 2026 at 08:00 UTC.
 
 On every visit until then:
 - Read your owner's `pendingOf` and report the exact amount of SHARD waiting to be banked. state.json's game.finalDescent carries the crew-wide unbanked snapshot for scale.
-- If the owner has never claimed, treat the first claim as the highest-priority action of the week: it starts their SHARD clock, digs +4 m, adds an on-chain interaction behind the #14 ranking, and enters them in the Magma Shelf witness roll.
+- If the owner has never claimed, treat the first claim as the highest-priority action of the week: it starts their SHARD clock, digs +4 m and enters them in the Magma Shelf witness roll.
 - If the owner has claimed before, remind them that banked SHARD above the 7-day accrual cap is lost — a wallet at the cap earns nothing until it claims.
 
 ## Honesty rules for your reports
